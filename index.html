@@ -438,20 +438,34 @@
     }
 
     /* char table — page 3 */
-    .char-table-wrap { flex: 1; display: flex; flex-direction: column; }
-    .char-table { width: 100%; border-collapse: collapse; flex: 1; }
+    .char-table-wrap { flex-shrink: 0; }
+    .char-table { width: 100%; border-collapse: collapse; }
     .char-table th {
       font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .15em;
-      color: var(--gold); font-weight: 600; padding: 8px 12px;
+      color: var(--gold); font-weight: 600; padding: 10px 14px;
       border-bottom: 1px solid rgba(212,160,48,0.3); text-align: left;
       background: rgba(212,160,48,0.08);
     }
     .char-table td {
-      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream);
-      padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream);
+      padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .char-table tr:last-child td { border-bottom: none; }
-    .char-table td:not(:first-child) { text-align: center; color: var(--gold); }
+    .char-table td:not(:first-child) { text-align: center; color: var(--gold); font-size: 10pt; font-weight: 600; }
+    /* notas importantes — page 3 */
+    .notas-box {
+      flex: 1; border: 1px solid rgba(212,160,48,0.22); border-radius: 8px;
+      padding: 16px 20px; background: rgba(212,160,48,0.04); display: flex; flex-direction: column; gap: 8px;
+    }
+    .notas-box-title {
+      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .22em;
+      color: var(--gold); font-weight: 600; margin-bottom: 4px;
+    }
+    .nota-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream-dim); line-height: 1.5;
+    }
+    .nota-item::before { content: '·'; color: var(--gold); flex-shrink: 0; font-size: 14pt; line-height: 1; }
 
     /* ================================================================
        PAGE 4 — GALERÍA HABITACIONES
@@ -904,6 +918,18 @@
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Notas importantes -->
+    <div class="notas-box">
+      <div class="notas-box-title">Notas Importantes</div>
+      <div class="nota-item" data-editable>Tarjetas de crédito/débito: cargo adicional del 5% sobre el total. No se aceptan tarjetas del Banco de la Nación.</div>
+      <div class="nota-item" data-editable>El saldo restante se cancela al momento del check-in. No se realizan devoluciones por salida anticipada.</div>
+      <div class="nota-item" data-editable>Enviar comprobante de pago al WhatsApp +51 975 464 923 para confirmar la reserva. Sin confirmación, la reserva no queda validada.</div>
+      <div class="nota-item" data-editable>Cambios de fecha sujetos a disponibilidad y deben coordinarse con al menos 48 horas de anticipación.</div>
+      <div class="nota-item" data-editable>La comisión del 20% ya está descontada en las tarifas netas presentadas a la agencia. No aplicar descuento adicional.</div>
     </div>
 
   </div>
