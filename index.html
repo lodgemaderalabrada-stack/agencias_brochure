@@ -523,6 +523,25 @@
     .nota-item::before { content: '·'; color: var(--gold); flex-shrink: 0; font-size: 13pt; line-height: 1; }
 
     /* ================================================================
+       HEADER PÁGINAS 4 Y 5 (badge + título grande)
+    ================================================================ */
+    .p3-header {
+      flex-shrink: 0; height: 52px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-bottom: 1px solid rgba(212,160,48,.18); background: rgba(0,0,0,.14);
+    }
+    .p3-header-label {
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .3em;
+      color: var(--bg); background: var(--gold);
+      display: inline-block; padding: 3px 12px; border-radius: 2px; margin-bottom: 5px;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .p3-header-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 18pt;
+      font-style: italic; font-weight: 700; color: var(--cream); line-height: 1.1;
+    }
+
+    /* ================================================================
        PAGE 4 — GALERÍA HABITACIONES
     ================================================================ */
     .hab-grid {
@@ -1174,8 +1193,7 @@
   <div class="photo-mosaic">
     <div class="mosaic-row r1" style="display:flex;">
       <div class="mosaic-cell" style="flex:1;" id="wrapM1">
-        <img id="imgM1" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/matrimonial.webp" alt="Habitacion">
-        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Habitaciones de madera nativa</span></div>
+        <img id="imgM1" src="./instalacion_1.jpeg" alt="Instalaciones del Lodge">
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM1')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM1','M1')">Ajustar</button>
@@ -1183,8 +1201,7 @@
         <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
       </div>
       <div class="mosaic-cell" style="flex:1;" id="wrapM2">
-        <img id="imgM2" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/doble.webp" alt="Habitacion">
-        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Bano privado &nbsp;&middot;&nbsp; Balcon con hamaca</span></div>
+        <img id="imgM2" src="./instalacion_2.jpeg" alt="Instalaciones del Lodge">
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM2')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM2','M2')">Ajustar</button>
@@ -1196,7 +1213,6 @@
     <div class="mosaic-row r2" style="display:flex;">
       <div class="mosaic-cell" style="flex:1;" id="wrapM3">
         <img id="imgM3" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/restaurante_01.jpeg" alt="Restaurante">
-        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Restaurante y Bar &nbsp;&middot;&nbsp; Cocina amazonica</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM3')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM3','M3')">Ajustar</button>
@@ -1208,7 +1224,6 @@
     <div class="mosaic-row r3" style="display:flex;">
       <div class="mosaic-cell" style="flex:1.6;" id="wrapM4">
         <img id="imgM4" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/piscina_01.jpg" alt="Piscina">
-        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Piscina principal &nbsp;&middot;&nbsp; Vegetacion tropical</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM4')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM4','M4')">Ajustar</button>
@@ -1217,7 +1232,6 @@
       </div>
       <div class="mosaic-cell" style="flex:1;" id="wrapM5">
         <img id="imgM5" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/piscina_02.jpeg" alt="Piscina">
-        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Area recreativa familiar</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM5')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM5','M5')">Ajustar</button>
