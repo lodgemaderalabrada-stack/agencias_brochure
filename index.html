@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madera Labrada Lodge — Brochure Agencias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #060E08;
+      --surface:     #0C1C0F;
+      --surface-2:   #132018;
+      --gold:        #D4A030;
+      --gold-lt:     #EDB840;
+      --gold-dk:     #9A7020;
+      --gold-glass:  rgba(212,160,48,0.12);
+      --gold-border: rgba(212,160,48,0.3);
+      --white:       #FFFFFF;
+      --cream:       #F2EAD0;
+      --cream-dim:   #B0A28A;
+      --text-dim:    #768A7A;
+      --rule:        rgba(212,160,48,0.22);
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--cream);
+      padding: 24px 0 60px;
+    }
+
+    /* ---- PAGE ---- */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at 20% 20%, #0D2214 0%, #060E08 70%);
+      color: var(--cream);
+      margin: 16px auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,.8), 0 0 0 1px rgba(212,160,48,.1);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-dk), var(--gold), var(--gold-lt), var(--gold), var(--gold-dk), transparent);
+      z-index: 20;
+    }
+
+    @media print {
+      body { padding: 0; margin: 0; background: transparent; }
+      .toolbar, .sidebar { display: none !important; }
+      .page { margin: 0 !important; box-shadow: none !important; break-after: page; page-break-after: always; }
+      .page:last-of-type { break-after: auto; page-break-after: auto; }
+      .add-item-btn, .remove-item-btn, .remove-photo-btn, .add-photo-btn { display: none !important; }
+      /* Forzar colores exactos en bandas doradas */
+      .cover-badge, .p5-banner-label {
+        background: #D4A030 !important;
+        color: #060E08 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      /* Forzar color del header superior */
+      .cover-topbar-name { color: #D4A030 !important; }
+      .cover-topbar-loc  { color: #D4B870 !important; }
+    }
+
+    /* ---- EDIT MODE ---- */
+    body.edit-mode [data-editable]:hover,
+    body.edit-mode [data-editable]:focus {
+      outline: 1.5px dashed var(--gold); outline-offset: 2px;
+      background: rgba(212,160,48,.07); border-radius: 2px; cursor: text;
+    }
+
+    /* ---- TOOLBAR ---- */
+    .toolbar {
+      position: fixed; top: 18px; right: 18px; z-index: 9999;
+      display: flex; gap: 8px; align-items: center;
+      background: rgba(6,14,8,.94); backdrop-filter: blur(14px);
+      border: 1px solid rgba(212,160,48,.28); border-radius: 10px;
+      padding: 8px 12px; box-shadow: 0 8px 32px rgba(0,0,0,.6);
+    }
+    .toolbar-logo { font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .15em; color: var(--gold); margin-right: 4px; }
+    .btn-edit {
+      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .1em;
+      color: var(--gold); background: transparent;
+      border: 1.5px solid rgba(212,160,48,.5); border-radius: 6px;
+      padding: 6px 14px; cursor: pointer; transition: all .2s;
+    }
+    .btn-edit:hover { background: rgba(212,160,48,.12); }
+    .btn-edit.active { background: rgba(212,160,48,.18); }
+    .btn-pdf {
+      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .1em;
+      color: var(--bg); background: var(--gold);
+      border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600;
+    }
+    .btn-pdf:hover { background: var(--gold-lt); }
+    .btn-save {
+      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .1em;
+      color: #fff; background: #27ae60;
+      border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-weight: 600;
+      transition: background .2s;
+    }
+    .btn-save:hover { background: #2ecc71; }
+    .btn-save:disabled { opacity: .6; cursor: default; }
+
+    /* ---- SIDEBAR ---- */
+    .sidebar {
+      position: fixed; top: 0; right: -300px; width: 282px; height: 100vh;
+      background: rgba(6,14,8,.97); backdrop-filter: blur(16px);
+      border-left: 1px solid rgba(212,160,48,.2);
+      z-index: 9998; transition: right .3s cubic-bezier(.4,0,.2,1);
+      overflow-y: auto; display: flex; flex-direction: column;
+    }
+    .sidebar.open { right: 0; }
+    .sidebar-header {
+      background: rgba(212,160,48,.08); border-bottom: 1px solid rgba(212,160,48,.2);
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 2;
+    }
+    .sidebar-header h3 { font-family: 'Cinzel', serif; font-size: 10pt; letter-spacing: .2em; color: var(--gold); }
+    .sidebar-close { background: none; border: none; color: var(--cream-dim); font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+    .sidebar-close:hover { color: var(--gold); }
+    .sidebar-section { padding: 14px 16px; border-bottom: 1px solid rgba(212,160,48,.08); }
+    .sidebar-section h4 { font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; margin-bottom: 10px; }
+    .sidebar-nav-btn {
+      display: block; width: 100%; text-align: left; background: none;
+      border: 1px solid rgba(212,160,48,.12); border-radius: 5px; color: var(--cream-dim);
+      font-family: 'Inter', sans-serif; font-size: 8pt; padding: 7px 10px;
+      cursor: pointer; margin-bottom: 5px; transition: all .15s;
+    }
+    .sidebar-nav-btn:hover { background: rgba(212,160,48,.08); color: var(--gold); }
+    .photo-change-btn {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      background: none; border: 1px solid rgba(212,160,48,.15); border-radius: 5px;
+      color: var(--cream-dim); font-family: 'Inter', sans-serif; font-size: 7.5pt;
+      padding: 7px 10px; cursor: pointer; margin-bottom: 5px; transition: all .15s;
+    }
+    .photo-change-btn:hover { background: rgba(212,160,48,.08); }
+    .photo-change-btn span { color: var(--gold); font-size: 7pt; }
+    .adj-label { display: block; font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--cream-dim); margin: 8px 0 3px; }
+    .adj-slider {
+      width: 100%; -webkit-appearance: none; appearance: none;
+      height: 3px; border-radius: 2px; background: rgba(212,160,48,.2); outline: none;
+    }
+    .adj-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--gold); cursor: pointer; }
+    .adj-reset-btn {
+      margin-top: 10px; width: 100%; background: none;
+      border: 1px solid rgba(212,160,48,.2); border-radius: 4px;
+      color: var(--cream-dim); font-family: 'Inter', sans-serif; font-size: 7.5pt;
+      padding: 6px; cursor: pointer;
+    }
+    .adj-reset-btn:hover { background: rgba(212,160,48,.08); }
+    .sidebar-tip { font-family: 'Inter', sans-serif; font-size: 7.5pt; color: rgba(212,160,48,.5); font-style: italic; line-height: 1.5; padding: 12px 16px; }
+
+    /* ---- PHOTO ROW (sidebar) ---- */
+    .photo-row-item {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 5px; padding-bottom: 5px;
+      border-bottom: 1px solid rgba(212,160,48,.07);
+    }
+    .photo-row-name {
+      font-family: 'Inter', sans-serif; font-size: 7.5pt; color: var(--cream-dim);
+      flex: 1; min-width: 0; padding-right: 6px; line-height: 1.3;
+    }
+    .photo-row-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .photo-action-btn {
+      font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--gold);
+      background: none; border: 1px solid rgba(212,160,48,.22); border-radius: 3px;
+      padding: 3px 8px; cursor: pointer; transition: all .15s;
+    }
+    .photo-action-btn:hover { background: rgba(212,160,48,.1); }
+
+    /* ---- PHOTO WRAP ---- */
+    .photo-wrap { position: relative; overflow: hidden; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    body.edit-mode .photo-wrap:hover .photo-overlay { opacity: 1; }
+    .photo-overlay {
+      position: absolute; inset: 0; background: rgba(6,14,8,.62);
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; opacity: 0; transition: opacity .2s; z-index: 5;
+    }
+    .photo-overlay-btn, .photo-adj-btn {
+      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .12em;
+      border: none; border-radius: 5px; padding: 7px 12px; cursor: pointer;
+    }
+    .photo-overlay-btn { color: var(--bg); background: var(--gold); }
+    .photo-adj-btn { color: var(--gold); background: rgba(212,160,48,.15); border: 1px solid rgba(212,160,48,.4); }
+
+    /* ---- UTILITY ---- */
+    .gold-rule {
+      width: 100%; height: 1px; flex-shrink: 0;
+      background: linear-gradient(90deg, transparent 2%, var(--gold-dk) 20%, var(--gold) 50%, var(--gold-dk) 80%, transparent 98%);
+      opacity: 0.6;
+    }
+    .gold-rule-short { width: 70px; height: 1.5px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 0 auto; opacity: 0.6; }
+
+    /* ---- PAGE FOOTER ---- */
+    .page-footer {
+      flex-shrink: 0; height: 24px; border-top: 1px solid rgba(212,160,48,.22);
+      padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(0,0,0,.3);
+    }
+    .footer-name { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .18em; color: var(--gold-lt); font-weight: 600; }
+    .footer-line { width: 1px; height: 12px; background: rgba(212,160,48,.35); }
+    .footer-phone { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 400; color: var(--cream-dim); }
+
+    /* ================================================================
+       PAGE 1 — PORTADA
+    ================================================================ */
+    .cover-bg { position: absolute; inset: 0; z-index: 0; }
+    .cover-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .cover-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom,
+        rgba(6,14,8,.15) 0%,
+        rgba(6,14,8,.04) 25%,
+        rgba(6,14,8,.30) 65%,
+        rgba(4,9,5,.94) 100%);
+    }
+    .cover-topbar, .cover-main, .cover-contact-bar { position: relative; z-index: 2; }
+    .cover-topbar {
+      flex-shrink: 0; height: 50px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 26px; border-bottom: 1px solid rgba(212,160,48,.22);
+      background: rgba(4,9,5,.42);
+    }
+    .cover-topbar-name { font-family: 'Cinzel', serif; font-size: 10pt; letter-spacing: .34em; color: var(--gold); text-transform: uppercase; font-weight: 700; }
+    .cover-topbar-loc { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 400; letter-spacing: .12em; color: var(--cream-dim); }
+    .cover-main {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 0 36px;
+    }
+    .cover-glass-card {
+      background: rgba(4,9,5,0.42);
+      border: 1px solid rgba(212,160,48,0.3);
+      border-radius: 6px;
+      padding: 26px 38px;
+      max-width: 420px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cover-badge {
+      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .34em;
+      color: var(--bg);
+      background: var(--gold);
+      font-weight: 600;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      padding: 5px 20px; border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 52pt;
+      font-weight: 700; font-style: italic; color: var(--white);
+      line-height: 1.08; margin-bottom: 20px;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.7);
+      letter-spacing: -0.01em;
+    }
+    .cover-tagline {
+      font-family: 'Inter', sans-serif; font-size: 10pt; font-weight: 400;
+      color: var(--cream-dim); letter-spacing: .16em; margin-bottom: 18px;
+    }
+    .cover-contact-bar {
+      flex-shrink: 0; display: grid; grid-template-columns: repeat(4,1fr);
+      border-top: 1px solid rgba(212,160,48,.38); background: rgba(4,9,5,.86);
+    }
+    .cover-contact-item { padding: 15px 10px; text-align: center; border-right: 1px solid rgba(212,160,48,.18); }
+    .cover-contact-item:last-child { border-right: none; }
+    .contact-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .25em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 6px; font-weight: 600; }
+    .contact-value { font-family: 'Inter', sans-serif; font-size: 9pt; font-weight: 400; color: var(--cream); line-height: 1.65; }
+
+    /* ================================================================
+       PAGE 2 — COMISIONES Y TARIFAS
+    ================================================================ */
+    .p2-content {
+      flex: 1; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 14px 24px 12px; overflow: hidden;
+    }
+
+    /* commission banner */
+    .commission-banner {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(212,160,48,0.12); border: 1px solid rgba(212,160,48,0.4);
+      border-left: 4px solid var(--gold); border-radius: 6px;
+      padding: 10px 16px; margin-bottom: 10px; flex-shrink: 0;
+    }
+    .commission-banner-icon {
+      font-family: 'Cormorant Garamond', serif; font-size: 28pt; font-weight: 700;
+      color: var(--gold-lt); line-height: 1; flex-shrink: 0;
+    }
+    .commission-banner-text {
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream);
+      line-height: 1.6; flex: 1;
+    }
+    .commission-banner-text strong { color: var(--gold-lt); font-weight: 700; }
+
+    /* rate tables — para agencias */
+    .rate-tables { display: flex; gap: 10px; flex-shrink: 0; }
+    .rate-table { flex: 1; border: 1px solid rgba(212,160,48,0.28); border-radius: 8px; overflow: hidden; }
+    .rate-table-header {
+      background: rgba(212,160,48,0.12); border-bottom: 1px solid rgba(212,160,48,0.22);
+      padding: 11px 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 8.5pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+    .rate-table-subnote { font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--cream-dim); margin-top: 2px; }
+    .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .rate-row:last-child { border-bottom: none; }
+    .rate-row-type { font-family: 'Inter', sans-serif; font-size: 9.5pt; color: var(--cream); }
+    .rate-row-type small { font-size: 7.5pt; color: var(--cream-dim); }
+    .rate-row-price { font-family: 'Cormorant Garamond', serif; font-size: 24pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+    .rate-row-price sup { font-size: 10pt; color: var(--gold); vertical-align: super; }
+
+    /* service tiles */
+    .services-heading {
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; font-weight: 700;
+      letter-spacing: .24em; color: var(--gold); text-transform: uppercase;
+      text-align: center; margin-bottom: 8px;
+    }
+    .services-tiles { display: grid; grid-template-columns: repeat(4,1fr); gap: 7px; }
+    .svc-tile {
+      border: 1px solid rgba(212,160,48,0.25); border-radius: 8px;
+      padding: 10px 8px 9px; text-align: center;
+      background: linear-gradient(160deg, rgba(255,255,255,.025), rgba(212,160,48,.05));
+      position: relative; overflow: hidden;
+    }
+    .svc-tile::before {
+      content: ''; position: absolute; top: 0; left: 15%; right: 15%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .svc-tile svg { display: block; margin: 0 auto 5px; }
+    .svc-tile-name { font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 700; color: var(--white); display: block; letter-spacing: .04em; }
+    .svc-tile-desc { font-family: 'Inter', sans-serif; font-size: 6.5pt; font-weight: 400; color: var(--cream-dim); line-height: 1.3; display: block; margin-top: 2px; }
+
+    /* checkin — 5 columns */
+    .checkin-strip { display: grid; grid-template-columns: repeat(5,1fr); border: 1px solid rgba(212,160,48,.22); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .ci-cell { text-align: center; padding: 11px 6px; border-right: 1px solid rgba(212,160,48,.14); }
+    .ci-cell:last-child { border-right: none; }
+    .ci-label { font-family: 'Cinzel', serif; font-size: 6.5pt; letter-spacing: .15em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 5px; font-weight: 600; }
+    .ci-value { font-family: 'Cormorant Garamond', serif; font-size: 17pt; font-weight: 700; color: var(--white); line-height: 1; }
+    .ci-note { font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 400; color: var(--cream-dim); display: block; margin-top: 2px; }
+
+    /* add/remove buttons */
+    .add-item-btn {
+      display: none; align-items: center; gap: 5px;
+      font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold);
+      background: none; border: 1px dashed rgba(212,160,48,0.4); border-radius: 4px;
+      padding: 4px 10px; cursor: pointer; margin-top: 4px; letter-spacing: .05em;
+    }
+    body.edit-mode .add-item-btn { display: inline-flex; }
+    .remove-item-btn {
+      display: none; background: none; border: none;
+      color: rgba(212,160,48,0.5); font-size: 10pt; cursor: pointer;
+      padding: 0 0 0 6px; line-height: 1; flex-shrink: 0;
+    }
+    body.edit-mode .remove-item-btn { display: inline; }
+
+    /* ---- ADD/REMOVE PHOTO BUTTONS ---- */
+    .add-photo-btn {
+      display: none; align-items: center; gap: 5px;
+      font-family: 'Inter', sans-serif; font-size: 7pt; font-weight: 600; color: var(--gold);
+      background: none; border: 1px dashed rgba(212,160,48,0.4); border-radius: 4px;
+      padding: 4px 10px; cursor: pointer; margin: 4px; letter-spacing: .05em;
+    }
+    body.edit-mode .add-photo-btn { display: inline-flex; }
+    .remove-photo-btn {
+      display: none; position: absolute; top: 6px; right: 6px; z-index: 10;
+      background: rgba(6,14,8,.85); border: 1px solid rgba(212,160,48,.5);
+      color: var(--gold); font-size: 9pt; cursor: pointer;
+      padding: 2px 7px; border-radius: 4px; line-height: 1;
+    }
+    body.edit-mode .remove-photo-btn { display: block; }
+    body.edit-mode .hab-cell .hab-label { z-index: 6; }
+    body.edit-mode .hab-cell:hover .photo-overlay { opacity: 1; }
+    body.edit-mode .mosaic-cell:hover .photo-overlay { opacity: 1; }
+
+    /* ================================================================
+       PAGE 3 — RESERVA Y MEDIOS DE PAGO
+    ================================================================ */
+    .p3-header {
+      flex-shrink: 0; height: 52px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      border-bottom: 1px solid rgba(212,160,48,.18); background: rgba(0,0,0,.14);
+    }
+    .p3-header-label {
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .3em;
+      color: var(--bg); background: var(--gold);
+      display: inline-block; padding: 3px 12px; border-radius: 2px; margin-bottom: 5px;
+    }
+    .p3-header-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 18pt;
+      font-style: italic; font-weight: 700; color: var(--cream); line-height: 1.1;
+    }
+
+    .reserva-page-inner {
+      flex: 1; display: flex; flex-direction: column;
+      padding: 16px 28px 12px; gap: 12px; overflow: hidden;
+    }
+    .reserva-intro {
+      font-family: 'Cormorant Garamond', serif; font-size: 12pt; font-weight: 600;
+      font-style: italic; color: var(--white); line-height: 1.35;
+      border-left: 3px solid var(--gold); padding-left: 14px; flex-shrink: 0;
+    }
+
+    /* payment cards — page 3 */
+    .payment-cards { display: flex; gap: 14px; flex-shrink: 0; }
+    .payment-card {
+      flex: 1; border: 1px solid rgba(212,160,48,0.3); border-radius: 8px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .payment-card-icon {
+      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .2em;
+      color: var(--gold); font-weight: 600; margin-bottom: 0px; display: block;
+    }
+    .payment-card-header {
+      background: rgba(212,160,48,.12); border-bottom: 1px solid rgba(212,160,48,.22);
+      padding: 9px 16px; font-family: 'Cinzel', serif; font-size: 8pt;
+      font-weight: 700; letter-spacing: .15em; color: var(--gold);
+      text-transform: uppercase; text-align: center;
+    }
+    .payment-card-body { padding: 11px 16px; display: flex; flex-direction: column; gap: 5px; }
+    .payment-card-detail {
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream); line-height: 1.6;
+    }
+
+    /* char table — page 3 */
+    .char-table-wrap { flex-shrink: 0; }
+    .char-table { width: 100%; border-collapse: collapse; }
+    .char-table th {
+      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .15em;
+      color: var(--gold); font-weight: 600; padding: 8px 12px;
+      border-bottom: 1px solid rgba(212,160,48,0.3); text-align: left;
+      background: rgba(212,160,48,0.08);
+    }
+    .char-table td {
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream);
+      padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .char-table tr:last-child td { border-bottom: none; }
+    .char-table td:not(:first-child) { text-align: center; color: var(--gold); }
+
+    /* ================================================================
+       PAGE 4 — GALERÍA HABITACIONES
+    ================================================================ */
+    .hab-grid {
+      flex: 1; display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      gap: 2px; overflow: hidden; background: var(--bg);
+    }
+    .hab-cell { position: relative; overflow: hidden; }
+    .hab-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hab-label {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      background: linear-gradient(to top, rgba(4,9,5,.75) 0%, transparent 100%);
+      padding: 22px 12px 9px;
+    }
+    .hab-label-type {
+      font-family: 'Cinzel', serif; font-size: 10pt; letter-spacing: .18em;
+      color: var(--gold); text-transform: uppercase; display: block;
+      font-weight: 700;
+      text-shadow: 0 1px 6px rgba(0,0,0,1), 0 0 12px rgba(0,0,0,.8);
+    }
+    .hab-label-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 12pt; font-weight: 700;
+      font-style: italic; color: var(--white); line-height: 1.1;
+      text-shadow: 0 1px 6px rgba(0,0,0,.9);
+    }
+
+    /* ================================================================
+       PAGE 5 — INSTALACIONES
+    ================================================================ */
+    .photo-mosaic { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .mosaic-gap { flex-shrink: 0; height: 2px; background: var(--bg); }
+    .mosaic-row { display: flex; flex-shrink: 0; }
+    .mosaic-row.r1 { flex: 1.1; } .mosaic-row.r2 { flex: 1.3; } .mosaic-row.r3 { flex: 1; }
+    .mosaic-cell { position: relative; overflow: hidden; flex-shrink: 0; }
+    .mosaic-cell + .mosaic-cell { margin-left: 2px; }
+    .mosaic-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .mosaic-caption-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(4,9,5,.82) 0%, transparent 100%);
+      padding: 18px 10px 8px; z-index: 2;
+    }
+    .mosaic-caption {
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; font-weight: 500;
+      color: var(--white);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      line-height: 1.3;
+    }
+
+    /* ================================================================
+       PAGE 6 — TERMINOS Y CONDICIONES
+    ================================================================ */
+    .p5-banner { flex-shrink: 0; height: 46mm; position: relative; overflow: hidden; }
+    .p5-banner .photo-wrap { width: 100%; height: 100%; }
+    .p5-banner-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(to bottom, rgba(4,9,5,.06) 0%, rgba(4,9,5,.65) 100%);
+    }
+    .p5-banner-title { position: absolute; bottom: 20px; left: 26px; z-index: 3; }
+    .p5-banner-label {
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .3em;
+      color: var(--bg); background: var(--gold);
+      font-weight: 600;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      display: inline-block; padding: 3px 12px; border-radius: 2px;
+      margin-bottom: 10px;
+    }
+    .p5-banner-h {
+      font-family: 'Cormorant Garamond', serif; font-size: 36pt;
+      font-weight: 700; font-style: italic; color: var(--white); line-height: 1.08;
+      text-shadow: 0 2px 16px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.7);
+    }
+    .p5-banner-sub {
+      font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 400;
+      color: var(--cream-dim); letter-spacing: .08em; display: block; margin-top: 5px;
+    }
+
+    /* flat auto-grid terms */
+    .p5-terms-area {
+      flex: 1; display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: auto;
+      align-content: start;
+      gap: 7px 18px;
+      padding: 12px 20px 8px;
+      overflow: hidden;
+    }
+    .term-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 7px 10px;
+      border-left: 2.5px solid rgba(212,160,48,0.5);
+      border-radius: 5px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(212,160,48,.1);
+    }
+    .term-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 22pt; font-weight: 700;
+      color: rgba(212,160,48,.70); line-height: 1; flex-shrink: 0; width: 26px; text-align: right;
+    }
+    .term-body { flex: 1; }
+    .term-title {
+      font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 700;
+      letter-spacing: .10em; color: var(--gold); text-transform: uppercase;
+      display: block; margin-bottom: 4px;
+    }
+    .term-desc { font-family: 'Inter', sans-serif; font-size: 7.5pt; font-weight: 400; color: var(--cream-dim); line-height: 1.55; }
+
+    /* social — 5 columns */
+    .social-block { flex-shrink: 0; padding: 10px 20px 10px; }
+    .social-title {
+      font-family: 'Cinzel', serif; font-size: 9pt; letter-spacing: .28em;
+      color: var(--gold); text-transform: uppercase; text-align: center; margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .social-grid {
+      display: grid; grid-template-columns: repeat(5,1fr);
+      border: 1px solid rgba(212,160,48,.25); border-radius: 10px; overflow: hidden;
+    }
+    .social-cell svg { display: block; margin: 0 auto 6px; }
+    .social-cell { text-align: center; padding: 14px 6px; border-right: 1px solid rgba(212,160,48,.14); }
+    .social-cell:last-child { border-right: none; }
+    .social-cell-label { font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 4px; font-weight: 600; }
+    .social-cell-value { font-family: 'Inter', sans-serif; font-size: 8pt; font-weight: 500; color: var(--white); line-height: 1.4; }
+  </style>
+</head>
+<body>
+
+<!-- TOOLBAR -->
+<div class="toolbar" id="toolbar">
+  <span class="toolbar-logo">ML LODGE</span>
+  <button class="btn-edit" id="btnEdit" onclick="toggleEdit()">Editar</button>
+  <button class="btn-save" id="btnSave" onclick="saveVersion()">Guardar</button>
+  <button class="btn-pdf" onclick="optimizePrint()">Descargar PDF</button>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h3>EDITOR</h3>
+    <button class="sidebar-close" onclick="toggleEdit()">&times;</button>
+  </div>
+  <div class="sidebar-section">
+    <h4>Paginas</h4>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page1')">1 — Portada</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page2')">2 — Tarifas</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page3')">3 — Reserva y Pagos</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('pageHab')">4 — Tipos Habitacion</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page5')">5 — Instalaciones</button>
+    <button class="sidebar-nav-btn" onclick="scrollToPage('page6')">6 — Terminos y Condiciones</button>
+  </div>
+  <div class="sidebar-section">
+    <h4>Fotos</h4>
+    <div class="photo-row-item"><span class="photo-row-name">Portada</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgCover')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgCover','Portada')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H1 Matrimonial 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH1')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH1','H1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H2 Matrimonial 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH2')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH2','H2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H3 Doble 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH3','H3')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H4 Doble 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH4','H4')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H5 Doble 3</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH5','H5')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H6 Doble Aire</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH6')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH6','H6')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H7 Triple</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH7')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH7','H7')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H8 Quintuple 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH8')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH8','H8')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 4 — H9 Quintuple 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgH9')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgH9','H9')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M1 Habitacion 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM1')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM1','M1')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M2 Habitacion 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM2')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM2','M2')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M3 Restaurante</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM3','M3')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M4 Piscina 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM4','M4')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M5 Piscina 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM5','M5')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 6 — Banner T&C</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP6banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP6banner','Banner TC')">Ajustar</button></div></div>
+  </div>
+  <div class="sidebar-section" id="photoAdjSection" style="display:none;">
+    <h4>Ajustar encuadre</h4>
+    <p id="photoAdjName" style="font-size:7.5pt;color:var(--cream-dim);font-family:'Inter',sans-serif;margin-bottom:4px;">—</p>
+    <label class="adj-label">Posicion horizontal</label>
+    <input type="range" class="adj-slider" min="0" max="100" value="50" id="adjX" oninput="updatePhotoAdj('x',this.value)">
+    <label class="adj-label">Posicion vertical</label>
+    <input type="range" class="adj-slider" min="0" max="100" value="50" id="adjY" oninput="updatePhotoAdj('y',this.value)">
+    <label class="adj-label">Zoom &middot; Ver todo &#8592; &#8594; Detalles</label>
+    <input type="range" class="adj-slider" min="70" max="220" value="100" id="adjZoom" oninput="updatePhotoAdj('zoom',this.value)">
+    <button class="adj-reset-btn" onclick="resetPhotoAdj()">Restablecer</button>
+  </div>
+  <p class="sidebar-tip">En modo edicion, pasa el cursor sobre cualquier foto para cambiarla o ajustar el encuadre. Zoom menor a 100% aleja la foto mostrando mas contenido.</p>
+</div>
+
+<input type="file" id="fileInput" accept="image/*" style="display:none">
+
+<!-- ================================================================
+     PAGE 1 — PORTADA
+================================================================ -->
+<div class="page page-cover" id="page1">
+  <div class="cover-bg photo-wrap" id="wrapCover">
+    <img id="imgCover" src="./madera labrada.jpg" alt="Vista aerea Lodge Madera Labrada">
+    <div class="photo-overlay">
+      <button class="photo-overlay-btn" onclick="triggerPhoto('imgCover')">Cambiar foto</button>
+      <button class="photo-adj-btn" onclick="activatePhotoAdj('imgCover','Portada')">Ajustar encuadre</button>
+    </div>
+  </div>
+  <div class="cover-overlay"></div>
+
+  <div class="cover-topbar">
+    <span class="cover-topbar-name" data-editable>MADERA LABRADA LODGE</span>
+    <span class="cover-topbar-loc" data-editable>Tarapoto &nbsp;&middot;&nbsp; San Martin &nbsp;&middot;&nbsp; Peru</span>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-glass-card">
+      <div class="cover-badge" data-editable>Brochure para Agencias &nbsp;&middot;&nbsp; Tarapoto, Peru</div>
+      <div class="cover-title" data-editable>Tarifas para<br>Agencias de Viaje</div>
+      <div class="cover-tagline" data-editable>Comision del 20% sobre precio publicado</div>
+      <div class="gold-rule-short"></div>
+    </div>
+  </div>
+
+  <div class="cover-contact-bar">
+    <div class="cover-contact-item">
+      <span class="contact-label">WhatsApp</span>
+      <span class="contact-value" data-editable>+51 975 464 923<br>+51 975 464 878</span>
+    </div>
+    <div class="cover-contact-item">
+      <span class="contact-label">Correo</span>
+      <span class="contact-value" data-editable>maderalabrada<br>@hotmail.com</span>
+    </div>
+    <div class="cover-contact-item">
+      <span class="contact-label">Comision</span>
+      <span class="contact-value" data-editable>20% sobre<br>precio publicado</span>
+    </div>
+    <div class="cover-contact-item">
+      <span class="contact-label">Horario</span>
+      <span class="contact-value" data-editable>Check-in 2:00 p.m.<br>Check-out 12:00 p.m.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 2 — COMISIONES Y TARIFAS
+================================================================ -->
+<div class="page" id="page2">
+
+  <div class="p2-content">
+
+    <!-- Aviso de comision -->
+    <div class="commission-banner">
+      <div class="commission-banner-icon">20%</div>
+      <div class="commission-banner-text" data-editable>
+        <strong>Comision del 20% sobre precio publicado</strong> &middot; Tarifa neta = precio publicado &times; 0.80 &middot; Vigente para temporada alta y baja, nacionales y extranjeros
+      </div>
+    </div>
+
+    <!-- Dos tablas de tarifas -->
+    <div class="rate-tables">
+
+      <!-- Tabla 1: Con Ventilador -->
+      <div class="rate-table">
+        <div class="rate-table-header">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"/><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"/><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"/><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"/><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"/></svg>
+          <div>
+            <div class="rate-table-header-title" data-editable>Con Ventilador</div>
+          </div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Simple <small>(1 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>140</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Doble/Matrimonial <small>(2 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>220</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Triple <small>(3 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>260</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Cuadruple <small>(4 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>300</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Quintuple <small>(5 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>340</div>
+        </div>
+      </div>
+
+      <!-- Tabla 2: Con Aire Acondicionado -->
+      <div class="rate-table">
+        <div class="rate-table-header">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/><line x1="4.9" y1="4.9" x2="15.1" y2="15.1"/><line x1="15.1" y1="4.9" x2="4.9" y2="15.1"/><circle cx="10" cy="10" r="2"/></svg>
+          <div>
+            <div class="rate-table-header-title" data-editable>Con Aire Acondicionado</div>
+            <div class="rate-table-subnote" data-editable>Habitaciones limitadas &middot; Consultar disponibilidad</div>
+          </div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Simple <small>(1 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>180</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Doble/Matrimonial <small>(2 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>260</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Triple <small>(3 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>300</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type" data-editable>Cuadruple <small>(4 pax)</small></div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>340</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Incluye toda reserva -->
+    <div>
+      <div class="services-heading" data-editable>Incluye toda reserva</div>
+      <div class="services-tiles">
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h10v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"/><path d="M14 9h1a2 2 0 010 4h-1"/><path d="M7 5c0-1 1-1.5 1-2.5M10 5c0-1 1-1.5 1-2.5"/></svg>
+          <span class="svc-tile-name" data-editable>Desayuno</span>
+          <span class="svc-tile-desc" data-editable>Continental cada manana</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 3h12l-5.5 7V17"/><path d="M6.5 17h7"/><circle cx="14" cy="5" r="1" fill="var(--gold)" stroke="none"/></svg>
+          <span class="svc-tile-name" data-editable>Coctel</span>
+          <span class="svc-tile-desc" data-editable>Bienvenida al llegar</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"/><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"/><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"/><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"/><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"/></svg>
+          <span class="svc-tile-name" data-editable>Piscina</span>
+          <span class="svc-tile-desc" data-editable>9am - 10pm</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="16" height="11" rx="1.5"/><path d="M7 18h6M10 16v2"/><path d="M5 2.5l5 2.5 5-2.5"/></svg>
+          <span class="svc-tile-name" data-editable>TV Cable</span>
+          <span class="svc-tile-desc" data-editable>LED 32" en habitacion</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2a5 5 0 00-5 5v3h10V7a5 5 0 00-5-5z"/><path d="M5 10v7"/><path d="M15 10v7"/><path d="M5 17h10"/><path d="M8 13v2M10 12v3M12 13v2"/></svg>
+          <span class="svc-tile-name" data-editable>Agua Caliente</span>
+          <span class="svc-tile-desc" data-editable>Fria y caliente</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7.5a10 10 0 0115 0"/><path d="M5.5 10.5a6 6 0 019 0"/><path d="M8.5 13.5a2 2 0 013 0"/><circle cx="10" cy="16.5" r="1" fill="var(--gold)" stroke="none"/></svg>
+          <span class="svc-tile-name" data-editable>WiFi</span>
+          <span class="svc-tile-desc" data-editable>En todas las areas</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h10v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"/><path d="M14 9h1a2 2 0 010 4h-1"/><path d="M10 7V4M7 4h6"/></svg>
+          <span class="svc-tile-name" data-editable>Bano Privado</span>
+          <span class="svc-tile-desc" data-editable>En cada habitacion</span>
+        </div>
+        <div class="svc-tile">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="3" y2="17"/><line x1="17" y1="6" x2="17" y2="17"/><path d="M3 9c3.5 5 10.5 5 14 0"/><path d="M3 6c3 1 11 1 14 0"/></svg>
+          <span class="svc-tile-name" data-editable>Hamacas</span>
+          <span class="svc-tile-desc" data-editable>En balcones privados</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check-in strip -->
+    <div class="checkin-strip">
+      <div class="ci-cell"><span class="ci-label">Check-In</span><span class="ci-value" data-editable>2:00 pm</span></div>
+      <div class="ci-cell"><span class="ci-label">Check-Out</span><span class="ci-value" data-editable>12:00 pm</span></div>
+      <div class="ci-cell"><span class="ci-label">Ninos 0-3 anos</span><span class="ci-value" style="font-size:13pt;" data-editable>No pagan</span></div>
+      <div class="ci-cell"><span class="ci-label">Early Check-In</span><span class="ci-value" style="font-size:13pt;" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
+      <div class="ci-cell"><span class="ci-label">Late Check-Out</span><span class="ci-value" style="font-size:13pt;" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 3 — RESERVA Y MEDIOS DE PAGO
+================================================================ -->
+<div class="page" id="page3">
+  <div class="p3-header">
+    <span class="p3-header-label" data-editable>Informacion de Reserva</span>
+    <span class="p3-header-title" data-editable>Reserva y Medios de Pago</span>
+  </div>
+
+  <div class="reserva-page-inner">
+
+    <!-- Intro -->
+    <div class="reserva-intro" data-editable>
+      Toda reserva se hace efectiva al depositarse el 50% del monto cotizado a los siguientes medios de pago:
+    </div>
+
+    <!-- Tarjetas de medios de pago -->
+    <div class="payment-cards">
+      <!-- BCP -->
+      <div class="payment-card">
+        <div class="payment-card-header" data-editable>BCP &nbsp;&middot;&nbsp; Transferencia Bancaria</div>
+        <div class="payment-card-body">
+          <div class="payment-card-detail" data-editable>Cta. Corriente: 550-03875919-0-03<br>CCI: 00255010387591900325<br>A nombre de: Madera Labrada S.A.C.</div>
+        </div>
+      </div>
+      <!-- Yape -->
+      <div class="payment-card">
+        <div class="payment-card-header" data-editable>Yape</div>
+        <div class="payment-card-body">
+          <div class="payment-card-detail" data-editable>975 464 878<br>A nombre de: Madera Labrada S.A.C.<br>Enviar voucher al WhatsApp +51 975 464 923</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Tabla de caracteristicas de habitaciones -->
+    <div class="char-table-wrap">
+      <table class="char-table">
+        <thead>
+          <tr>
+            <th data-editable>Tipo</th>
+            <th style="text-align:center;" data-editable>Ventilador</th>
+            <th style="text-align:center;" data-editable>Aire Acond.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-editable>Simple</td>
+            <td data-editable>S/ 140</td>
+            <td data-editable>S/ 180</td>
+          </tr>
+          <tr>
+            <td data-editable>Doble / Matrimonial</td>
+            <td data-editable>S/ 220</td>
+            <td data-editable>S/ 260</td>
+          </tr>
+          <tr>
+            <td data-editable>Triple</td>
+            <td data-editable>S/ 260</td>
+            <td data-editable>S/ 300</td>
+          </tr>
+          <tr>
+            <td data-editable>Cuadruple</td>
+            <td data-editable>S/ 300</td>
+            <td data-editable>S/ 340</td>
+          </tr>
+          <tr>
+            <td data-editable>Quintuple</td>
+            <td data-editable>S/ 340</td>
+            <td data-editable>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 4 — TIPOS DE HABITACION
+================================================================ -->
+<div class="page" id="pageHab">
+  <div class="p3-header">
+    <span class="p3-header-label" data-editable>Nuestras Habitaciones</span>
+    <span class="p3-header-title" data-editable>Tipos de Habitacion</span>
+  </div>
+
+  <div class="hab-grid" id="habGrid">
+
+    <div class="hab-cell" id="wrapH1">
+      <img id="imgH1" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Habitacion Matrimonial">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH1')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH1','H1')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Matrimonial</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH2">
+      <img id="imgH2" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial2.webp" alt="Habitacion Matrimonial 2">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH2')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH2','H2')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Matrimonial</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH3">
+      <img id="imgH3" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble.webp" alt="Habitacion Doble">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH3')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH3','H3')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Doble</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH4">
+      <img id="imgH4" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble2.webp" alt="Habitacion Doble 2">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH4')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH4','H4')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Doble</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH5">
+      <img id="imgH5" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble3.webp" alt="Habitacion Doble 3">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH5')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH5','H5')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Doble</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH6">
+      <img id="imgH6" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/dobleconaire.webp" alt="Habitacion Doble con Aire">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH6')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH6','H6')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Doble &middot; Aire Acond.</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH7">
+      <img id="imgH7" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/triple.webp" alt="Habitacion Triple">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH7')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH7','H7')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Triple</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH8">
+      <img id="imgH8" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/quintuple.webp" alt="Habitacion Quintuple">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH8')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH8','H8')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Quintuple</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <div class="hab-cell" id="wrapH9">
+      <img id="imgH9" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/quintuple2.webp" alt="Habitacion Quintuple 2">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgH9')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH9','H9')">Ajustar</button>
+      </div>
+      <div class="hab-label"><span class="hab-label-type" data-editable>Quintuple</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+    </div>
+
+    <button class="add-photo-btn" onclick="addHabPhoto()">+ Agregar foto</button>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 5 — INSTALACIONES
+================================================================ -->
+<div class="page" id="page5">
+  <div class="p3-header">
+    <span class="p3-header-label" data-editable>Nuestros espacios</span>
+    <span class="p3-header-title" data-editable>Instalaciones del Lodge</span>
+  </div>
+  <div class="photo-mosaic">
+    <div class="mosaic-row r1" style="display:flex;">
+      <div class="mosaic-cell" style="flex:1;" id="wrapM1">
+        <img id="imgM1" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Habitacion">
+        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Habitaciones de madera nativa</span></div>
+        <div class="photo-overlay">
+          <button class="photo-overlay-btn" onclick="triggerPhoto('imgM1')">Cambiar foto</button>
+          <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM1','M1')">Ajustar</button>
+        </div>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+      </div>
+      <div class="mosaic-cell" style="flex:1;" id="wrapM2">
+        <img id="imgM2" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble.webp" alt="Habitacion">
+        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Bano privado &nbsp;&middot;&nbsp; Balcon con hamaca</span></div>
+        <div class="photo-overlay">
+          <button class="photo-overlay-btn" onclick="triggerPhoto('imgM2')">Cambiar foto</button>
+          <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM2','M2')">Ajustar</button>
+        </div>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+      </div>
+    </div>
+    <div class="mosaic-gap"></div>
+    <div class="mosaic-row r2" style="display:flex;">
+      <div class="mosaic-cell" style="flex:1;" id="wrapM3">
+        <img id="imgM3" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/restaurante_01.jpeg" alt="Restaurante">
+        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Restaurante y Bar &nbsp;&middot;&nbsp; Cocina amazonica</span></div>
+        <div class="photo-overlay">
+          <button class="photo-overlay-btn" onclick="triggerPhoto('imgM3')">Cambiar foto</button>
+          <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM3','M3')">Ajustar</button>
+        </div>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+      </div>
+    </div>
+    <div class="mosaic-gap"></div>
+    <div class="mosaic-row r3" style="display:flex;">
+      <div class="mosaic-cell" style="flex:1.6;" id="wrapM4">
+        <img id="imgM4" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/piscina_01.jpg" alt="Piscina">
+        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Piscina principal &nbsp;&middot;&nbsp; Vegetacion tropical</span></div>
+        <div class="photo-overlay">
+          <button class="photo-overlay-btn" onclick="triggerPhoto('imgM4')">Cambiar foto</button>
+          <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM4','M4')">Ajustar</button>
+        </div>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+      </div>
+      <div class="mosaic-cell" style="flex:1;" id="wrapM5">
+        <img id="imgM5" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/piscina_02.jpeg" alt="Piscina">
+        <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Area recreativa familiar</span></div>
+        <div class="photo-overlay">
+          <button class="photo-overlay-btn" onclick="triggerPhoto('imgM5')">Cambiar foto</button>
+          <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM5','M5')">Ajustar</button>
+        </div>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+      </div>
+    </div>
+  </div>
+  <button class="add-photo-btn" onclick="addMosaicPhoto()">+ Agregar foto</button>
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     PAGE 6 — TERMINOS Y CONDICIONES
+================================================================ -->
+<div class="page" id="page6">
+
+  <div class="p5-banner">
+    <div class="photo-wrap" id="wrapP6banner" style="width:100%;height:100%;">
+      <img id="imgP6banner" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/piscina_01.jpg" alt="Lodge">
+      <div class="photo-overlay">
+        <button class="photo-overlay-btn" onclick="triggerPhoto('imgP6banner')">Cambiar foto</button>
+        <button class="photo-adj-btn" onclick="activatePhotoAdj('imgP6banner','Banner TC')">Ajustar encuadre</button>
+      </div>
+    </div>
+    <div class="p5-banner-overlay"></div>
+    <div class="p5-banner-title">
+      <span class="p5-banner-label" data-editable>Condiciones de la reserva</span>
+      <div class="p5-banner-h" data-editable>Terminos y<br>Condiciones</div>
+      <span class="p5-banner-sub" data-editable>Madera Labrada Lodge &nbsp;&middot;&nbsp; Agencias de Viaje &nbsp;&middot;&nbsp; Tarapoto, Peru</span>
+    </div>
+  </div>
+
+  <div class="p5-terms-area" id="termsList">
+    <div class="term-item">
+      <span class="term-num">1</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Incluye la reserva</span>
+        <span class="term-desc" data-editable>Desayuno continental, coctel de bienvenida, refresco para ninos, acceso a piscina e instalaciones del Lodge. Todas las habitaciones incluyen agua fria-caliente, TV cable LED 32", bano privado, WiFi y hamacas en balcon.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">2</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Check-in y Check-out</span>
+        <span class="term-desc" data-editable>Ingreso: 2:00 p.m. &middot; Salida: 12:00 p.m. Early check-in y late check-out sujetos a disponibilidad; costo adicional S/ 60 por habitacion.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">3</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Reserva y pago</span>
+        <span class="term-desc" data-editable>Se requiere 50% de adelanto por BCP (Cta. 550-03875919-0-03 / CCI: 00255010387591900325 / A nombre de: Madera Labrada SAC) o Yape (975 464 878). Saldo cancelado al check-in.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">4</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Confirmacion</span>
+        <span class="term-desc" data-editable>La reserva se confirma unicamente al notificar el voucher de transferencia o deposito al establecimiento. Sin notificacion, la reserva no queda validada.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">5</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Ninos</span>
+        <span class="term-desc" data-editable>De 0 a 3 anos: libre de pago compartiendo cama con sus padres (requiere documento de identidad). De 4 a 17 anos: se considera adulto y paga tarifa completa.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">6</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Comision de agencia</span>
+        <span class="term-desc" data-editable>La comision es del 20% sobre el precio publicado. El neto de agencia es el precio final a cobrar. Las tarifas aplican para temporada alta y baja, pasajeros nacionales y extranjeros.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">7</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Cancelaciones</span>
+        <span class="term-desc" data-editable>Cancelacion por cualquier motivo no aplica devolucion del deposito. Si el huesped no se presenta en la fecha reservada sin comunicacion previa, el deposito no es reembolsable.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">8</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Reprogramacion</span>
+        <span class="term-desc" data-editable>Solo por motivos de salud con documentacion requerida. Cambio de fecha: maximo 1 vez dentro del ano, con 30 dias de anticipacion.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+    <div class="term-item">
+      <span class="term-num">9</span>
+      <div class="term-body">
+        <span class="term-title" data-editable>Privacidad y aceptacion</span>
+        <span class="term-desc" data-editable>Datos personales tratados con confidencialidad segun Ley N.&#186; 29733. Al confirmar la reserva, la agencia y el huesped aceptan en su totalidad los presentes Terminos y Condiciones.</span>
+      </div>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+    </div>
+  </div>
+
+  <div style="padding: 0 18px 4px; text-align: right;">
+    <button class="add-item-btn" id="btnAddTerm" onclick="addTerm()" style="margin-top:0;">+ Anadir condicion</button>
+  </div>
+
+  <div class="social-block">
+    <div class="gold-rule" style="margin-bottom:8px;"></div>
+    <div class="social-title" data-editable>Siguenos y contactanos</div>
+    <div class="social-grid">
+      <div class="social-cell">
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="var(--gold)"><path d="M11 10h2.5l.5-3H11V5.5c0-.9.4-1.5 1.5-1.5H14V1.3A17 17 0 0011.9 1C9.4 1 8 2.4 8 5.2V7H5.5v3H8v9h3v-9z"/></svg>
+        <span class="social-cell-label">Facebook</span>
+        <span class="social-cell-value" data-editable>Madera Labrada LODGE</span>
+      </div>
+      <div class="social-cell">
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="15" cy="5" r="1" fill="var(--gold)" stroke="none"/></svg>
+        <span class="social-cell-label">Instagram</span>
+        <span class="social-cell-value" data-editable>@maderalabrada_lodge</span>
+      </div>
+      <div class="social-cell">
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M9 15a4 4 0 100-8 4 4 0 000 8z"/><path d="M13 1v9"/><path d="M13 4a4 4 0 004 4"/></svg>
+        <span class="social-cell-label">TikTok</span>
+        <span class="social-cell-value" data-editable>@hotelmaderalabrada</span>
+      </div>
+      <div class="social-cell">
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M7 8c0 4 5 7 7 5l-1-2-2 .5c-1-1-2-2.5-2.5-4L9 7 7 6z"/></svg>
+        <span class="social-cell-label">WhatsApp</span>
+        <span class="social-cell-value" data-editable>+51 975 464 923</span>
+      </div>
+      <div class="social-cell">
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M2 10h16"/><path d="M10 2a14 14 0 010 16"/><path d="M10 2a14 14 0 000 16"/></svg>
+        <span class="social-cell-label">Web</span>
+        <span class="social-cell-value" data-editable>maderalabradalodge.com</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-name">MADERA LABRADA LODGE</span>
+    <div class="footer-line"></div>
+    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+  </div>
+</div>
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+  var editMode = false;
+  var currentPhotoTarget = null;
+  var activePhotoId = null;
+  var dynPhotoCounter = 0;
+
+  function toggleEdit() {
+    editMode = !editMode;
+    document.body.classList.toggle('edit-mode', editMode);
+    document.getElementById('sidebar').classList.toggle('open', editMode);
+    var btn = document.getElementById('btnEdit');
+    btn.classList.toggle('active', editMode);
+    btn.textContent = editMode ? 'Cerrar' : 'Editar';
+    document.querySelectorAll('[data-editable]').forEach(function(el) {
+      el.contentEditable = editMode ? 'true' : 'false';
+    });
+    document.querySelectorAll('[contenteditable]').forEach(function(el) {
+      el.contentEditable = editMode ? 'true' : 'false';
+    });
+    if (!editMode) document.getElementById('photoAdjSection').style.display = 'none';
+  }
+
+  function scrollToPage(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ----- photo replacement ----- */
+  function triggerPhoto(imgId) {
+    currentPhotoTarget = imgId;
+    document.getElementById('fileInput').click();
+  }
+
+  document.getElementById('fileInput').addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (!file || !currentPhotoTarget) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var tmp = new Image();
+      tmp.onload = function() {
+        var compressed = compressImgToDataURL(tmp, 900, 1200, 0.78);
+        var img = document.getElementById(currentPhotoTarget);
+        if (img) {
+          img.src = compressed;
+          try { localStorage.setItem(currentPhotoTarget + '_src', compressed); } catch(err) {}
+        }
+      };
+      tmp.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  });
+
+  /* ----- image compression helpers ----- */
+  function compressImgToDataURL(imgEl, maxW, maxH, quality) {
+    var w = imgEl.naturalWidth;
+    var h = imgEl.naturalHeight;
+    if (!w || !h) return null;
+    var scale = Math.min(maxW / w, maxH / h, 1);
+    var cw = Math.round(w * scale);
+    var ch = Math.round(h * scale);
+    var canvas = document.createElement('canvas');
+    canvas.width = cw; canvas.height = ch;
+    canvas.getContext('2d').drawImage(imgEl, 0, 0, cw, ch);
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  function optimizePrint() {
+    var btn = document.querySelector('.btn-pdf');
+    btn.textContent = 'Optimizando...';
+    btn.disabled = true;
+
+    var imgs = Array.from(document.querySelectorAll('.page img'));
+    var pending = imgs.length || 0;
+
+    function finish() {
+      btn.textContent = 'Descargar PDF';
+      btn.disabled = false;
+      setTimeout(function() { window.print(); }, 300);
+    }
+    if (!pending) { finish(); return; }
+
+    function done() { if (--pending <= 0) finish(); }
+
+    function compressOne(img) {
+      var src = img.src;
+      if (!src) { done(); return; }
+
+      function fromImage(tmp) {
+        try {
+          var out = compressImgToDataURL(tmp, 900, 1200, 0.65);
+          if (out) img.src = out;
+        } catch(e) {}
+        done();
+      }
+
+      if (src.startsWith('data:')) {
+        var t = new Image();
+        t.onload = function() { fromImage(t); };
+        t.onerror = done;
+        t.src = src;
+        return;
+      }
+
+      if (src.startsWith('http')) {
+        fetch(src)
+          .then(function(r) { return r.blob(); })
+          .then(function(blob) {
+            var url = URL.createObjectURL(blob);
+            var t = new Image();
+            t.onload = function() { fromImage(t); URL.revokeObjectURL(url); };
+            t.onerror = function() { URL.revokeObjectURL(url); done(); };
+            t.src = url;
+          })
+          .catch(done);
+        return;
+      }
+
+      /* file:// — Chrome blocks canvas in this mode.
+         Use iniciar.sh to open via HTTP to enable real compression. */
+      done();
+    }
+
+    imgs.forEach(compressOne);
+  }
+
+  /* ----- photo adjustment: zoom + pan ----- */
+  function getPhotoAdj(imgId) {
+    var saved = localStorage.getItem(imgId + '_adj');
+    return saved ? JSON.parse(saved) : { x: 50, y: 50, zoom: 100 };
+  }
+
+  function applyPhotoAdj(imgId, adj) {
+    var img = document.getElementById(imgId);
+    if (!img) return;
+    var z = adj.zoom / 100;
+    img.style.position = 'absolute';
+    img.style.inset = '0';
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'cover';
+    img.style.objectPosition = adj.x + '% ' + adj.y + '%';
+    img.style.transform = (z !== 1) ? 'scale(' + z + ')' : 'none';
+    img.style.transformOrigin = '50% 50%';
+    img.style.left = '';
+    img.style.top = '';
+    img.style.right = '';
+    img.style.bottom = '';
+  }
+
+  function activatePhotoAdj(imgId, label) {
+    activePhotoId = imgId;
+    document.getElementById('photoAdjName').textContent = label;
+    document.getElementById('photoAdjSection').style.display = 'block';
+    if (!document.getElementById('sidebar').classList.contains('open')) {
+      document.getElementById('sidebar').classList.add('open');
+    }
+    var adj = getPhotoAdj(imgId);
+    document.getElementById('adjX').value = adj.x;
+    document.getElementById('adjY').value = adj.y;
+    document.getElementById('adjZoom').value = adj.zoom;
+  }
+
+  function deactivatePhotoAdj() {
+    activePhotoId = null;
+    document.getElementById('photoAdjSection').style.display = 'none';
+  }
+
+  function updatePhotoAdj(axis, val) {
+    if (!activePhotoId) return;
+    var adj = getPhotoAdj(activePhotoId);
+    if (axis === 'x') adj.x = parseInt(val);
+    if (axis === 'y') adj.y = parseInt(val);
+    if (axis === 'zoom') adj.zoom = parseInt(val);
+    try { localStorage.setItem(activePhotoId + '_adj', JSON.stringify(adj)); } catch(err) {}
+    applyPhotoAdj(activePhotoId, adj);
+  }
+
+  function resetPhotoAdj() {
+    if (!activePhotoId) return;
+    var adj = { x: 50, y: 50, zoom: 100 };
+    try { localStorage.setItem(activePhotoId + '_adj', JSON.stringify(adj)); } catch(err) {}
+    var img = document.getElementById(activePhotoId);
+    if (img) {
+      img.style.width = ''; img.style.height = '';
+      img.style.left = ''; img.style.top = '';
+      img.style.right = ''; img.style.bottom = '';
+      img.style.position = ''; img.style.transform = 'none';
+      img.style.transformOrigin = ''; img.style.objectPosition = '';
+      img.style.inset = '';
+    }
+    document.getElementById('adjX').value = 50;
+    document.getElementById('adjY').value = 50;
+    document.getElementById('adjZoom').value = 100;
+  }
+
+  /* ----- auto-save text ----- */
+  document.addEventListener('input', function(e) {
+    var el = e.target.closest('[data-editable]') || (e.target.hasAttribute('data-editable') ? e.target : null);
+    if (!el) return;
+    var idx = Array.from(document.querySelectorAll('[data-editable]')).indexOf(el);
+    if (idx >= 0) { try { localStorage.setItem('mla_edit_' + idx, el.innerHTML); } catch(err) {} }
+  });
+
+  /* ----- restore on load ----- */
+  window.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('[data-editable]').forEach(function(el, idx) {
+      var saved = localStorage.getItem('mla_edit_' + idx);
+      if (saved !== null) el.innerHTML = saved;
+    });
+    var PHOTO_IDS_RESTORE = ['imgCover','imgH1','imgH2','imgH3','imgH4','imgH5','imgH6','imgH7','imgH8','imgH9','imgM1','imgM2','imgM3','imgM4','imgM5','imgP6banner'];
+    PHOTO_IDS_RESTORE.forEach(function(id) {
+      var src = localStorage.getItem(id + '_src');
+      if (src) { var img = document.getElementById(id); if (img) img.src = src; }
+      var adjSaved = localStorage.getItem(id + '_adj');
+      if (adjSaved) { try { applyPhotoAdj(id, JSON.parse(adjSaved)); } catch(err) {} }
+    });
+  });
+
+  /* ---- add/remove terms ---- */
+  var termCounter = 9;
+
+  function addTerm() {
+    termCounter++;
+    var area = document.getElementById('termsList');
+    var item = document.createElement('div');
+    item.className = 'term-item';
+    item.innerHTML =
+      '<span class="term-num">' + termCounter + '</span>' +
+      '<div class="term-body">' +
+      '  <span class="term-title" data-editable contenteditable="' + (editMode?'true':'false') + '">Nuevo termino</span>' +
+      '  <span class="term-desc" data-editable contenteditable="' + (editMode?'true':'false') + '">Descripcion del termino.</span>' +
+      '</div>' +
+      '<button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>';
+    area.appendChild(item);
+  }
+
+  function removeTerm(btn) {
+    var area = document.getElementById('termsList');
+    if (area.querySelectorAll('.term-item').length <= 1) return;
+    btn.closest('.term-item').remove();
+    area.querySelectorAll('.term-num').forEach(function(n, i) { n.textContent = i + 1; });
+    termCounter = area.querySelectorAll('.term-item').length;
+  }
+
+  /* ---- add/remove hab photos ---- */
+  function addHabPhoto() {
+    dynPhotoCounter++;
+    var id = 'imgDyn_' + dynPhotoCounter;
+    PHOTO_IDS.push(id);
+    var grid = document.getElementById('habGrid');
+    var addBtn = grid.querySelector('.add-photo-btn');
+    var cell = document.createElement('div');
+    cell.className = 'hab-cell';
+    cell.id = 'wrap_' + id;
+    cell.innerHTML =
+      '<img id="' + id + '" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Habitacion">' +
+      '<div class="photo-overlay">' +
+        '<button class="photo-overlay-btn" onclick="triggerPhoto(\'' + id + '\')">Cambiar foto</button>' +
+        '<button class="photo-adj-btn" onclick="activatePhotoAdj(\'' + id + '\',\'Nueva foto\')">Ajustar</button>' +
+      '</div>' +
+      '<div class="hab-label"><span class="hab-label-type" data-editable contenteditable="' + (editMode ? 'true' : 'false') + '">Habitacion</span></div>' +
+      '<button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>';
+    grid.insertBefore(cell, addBtn);
+  }
+
+  function removeHabCell(btn) {
+    var cell = btn.closest('.hab-cell');
+    var imgId = cell.querySelector('img').id;
+    PHOTO_IDS = PHOTO_IDS.filter(function(id) { return id !== imgId; });
+    cell.remove();
+  }
+
+  /* ---- add/remove mosaic photos ---- */
+  function addMosaicPhoto() {
+    dynPhotoCounter++;
+    var id = 'imgDyn_' + dynPhotoCounter;
+    PHOTO_IDS.push(id);
+    var mosaic = document.querySelector('#page5 .photo-mosaic');
+    var gap = document.createElement('div');
+    gap.className = 'mosaic-gap';
+    var newRow = document.createElement('div');
+    newRow.className = 'mosaic-row';
+    newRow.style.cssText = 'display:flex;flex:1;';
+    var cell = document.createElement('div');
+    cell.className = 'mosaic-cell';
+    cell.style.flex = '1';
+    cell.id = 'wrap_' + id;
+    cell.innerHTML =
+      '<img id="' + id + '" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Nueva foto">' +
+      '<div class="photo-overlay">' +
+        '<button class="photo-overlay-btn" onclick="triggerPhoto(\'' + id + '\')">Cambiar foto</button>' +
+        '<button class="photo-adj-btn" onclick="activatePhotoAdj(\'' + id + '\',\'Nueva foto\')">Ajustar</button>' +
+      '</div>' +
+      '<button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>';
+    newRow.appendChild(cell);
+    mosaic.appendChild(gap);
+    mosaic.appendChild(newRow);
+  }
+
+  function removeMosaicCell(btn) {
+    var cell = btn.closest('.mosaic-cell');
+    var imgId = cell.querySelector('img').id;
+    PHOTO_IDS = PHOTO_IDS.filter(function(id) { return id !== imgId; });
+    var row = cell.closest('.mosaic-row');
+    cell.remove();
+    if (row && !row.querySelector('.mosaic-cell')) {
+      var prev = row.previousElementSibling;
+      if (prev && prev.classList.contains('mosaic-gap')) prev.remove();
+      row.remove();
+    }
+  }
+
+  /* ================================================================
+     GUARDAR VERSION — sube el estado actual a GitHub Pages
+  ================================================================ */
+  var REPO = 'lodgemaderalabrada-stack/agencias_brochure';
+  var PHOTO_IDS = ['imgCover','imgH1','imgH2','imgH3','imgH4','imgH5','imgH6','imgH7','imgH8','imgH9','imgM1','imgM2','imgM3','imgM4','imgM5','imgP6banner'];
+
+  function buildSaveHTML() {
+    var clone = document.documentElement.cloneNode(true);
+    var body = clone.querySelector('body');
+
+    // Cerrar modo edicion en el clon
+    body.classList.remove('edit-mode');
+    clone.querySelector('#sidebar').classList.remove('open');
+    var btnE = clone.querySelector('#btnEdit');
+    if (btnE) { btnE.textContent = 'Editar'; btnE.classList.remove('active'); }
+    var btnS = clone.querySelector('#btnSave');
+    if (btnS) { btnS.textContent = 'Guardar'; btnS.disabled = false; btnS.style = ''; }
+    clone.querySelectorAll('[contenteditable]').forEach(function(el) { el.removeAttribute('contenteditable'); });
+
+    // Hornear fotos actuales (src + estilo de ajuste)
+    PHOTO_IDS.forEach(function(id) {
+      var src = document.getElementById(id);
+      var dst = clone.querySelector('#' + id);
+      if (src && dst) {
+        dst.setAttribute('src', src.src);
+        if (src.style.cssText) dst.style.cssText = src.style.cssText;
+      }
+    });
+
+    // Hornear textos editables
+    var srcEls = document.querySelectorAll('[data-editable]');
+    var dstEls = clone.querySelectorAll('[data-editable]');
+    srcEls.forEach(function(el, i) {
+      if (dstEls[i]) dstEls[i].innerHTML = el.innerHTML;
+    });
+
+    // Hornear terminos dinamicos
+    var srcTerms = document.getElementById('termsList');
+    var dstTerms = clone.querySelector('#termsList');
+    if (srcTerms && dstTerms) dstTerms.innerHTML = srcTerms.innerHTML;
+
+    // Actualizar termCounter en el script del clon
+    var scripts = clone.querySelectorAll('script');
+    var curCount = document.querySelectorAll('#termsList .term-item').length;
+    scripts.forEach(function(s) {
+      if (s.textContent.indexOf('var termCounter') !== -1) {
+        s.textContent = s.textContent.replace(/var termCounter\s*=\s*\d+;/, 'var termCounter = ' + curCount + ';');
+        s.textContent = s.textContent.replace(/var dynPhotoCounter\s*=\s*\d+;/, 'var dynPhotoCounter = ' + dynPhotoCounter + ';');
+        s.textContent = s.textContent.replace(/var PHOTO_IDS = \[.*?\];/, 'var PHOTO_IDS = ' + JSON.stringify(PHOTO_IDS) + ';');
+      }
+    });
+
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  function strToBase64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  async function saveVersion() {
+    var btn = document.getElementById('btnSave');
+    var origText = btn.textContent;
+    btn.disabled = true;
+
+    // Obtener token (pedirlo solo la primera vez)
+    var token = localStorage.getItem('gh_pat');
+    if (!token) {
+      token = prompt('Token de acceso GitHub (se guarda en este navegador):');
+      if (!token) { btn.disabled = false; return; }
+      localStorage.setItem('gh_pat', token.trim());
+      token = token.trim();
+    }
+
+    var headers = { 'Authorization': 'token ' + token, 'Content-Type': 'application/json' };
+    var base = 'https://api.github.com/repos/' + REPO;
+
+    try {
+      btn.textContent = 'Preparando...';
+      var html = buildSaveHTML();
+
+      // 1. Crear blob con el HTML
+      btn.textContent = 'Subiendo...';
+      var blobRes = await fetch(base + '/git/blobs', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({ content: strToBase64(html), encoding: 'base64' })
+      });
+      if (!blobRes.ok) {
+        var errB = await blobRes.json();
+        // Token invalido -> limpiar y pedir de nuevo la proxima vez
+        if (blobRes.status === 401) localStorage.removeItem('gh_pat');
+        throw new Error(errB.message || 'Error creando blob (' + blobRes.status + ')');
+      }
+      var blob = await blobRes.json();
+
+      // 2. HEAD actual
+      var refRes = await fetch(base + '/git/refs/heads/main', { headers: headers });
+      var ref = await refRes.json();
+      var headSha = ref.object.sha;
+
+      // 3. Arbol del commit HEAD
+      var commitRes = await fetch(base + '/git/commits/' + headSha, { headers: headers });
+      var commit = await commitRes.json();
+
+      // 4. Nuevo arbol
+      var treeRes = await fetch(base + '/git/trees', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({
+          base_tree: commit.tree.sha,
+          tree: [{ path: 'index.html', mode: '100644', type: 'blob', sha: blob.sha }]
+        })
+      });
+      var tree = await treeRes.json();
+
+      // 5. Nuevo commit
+      var now = new Date().toLocaleString('es-PE', { timeZone: 'America/Lima' });
+      var newCommitRes = await fetch(base + '/git/commits', {
+        method: 'POST', headers: headers,
+        body: JSON.stringify({
+          message: 'Brochure agencias actualizado desde editor web — ' + now,
+          tree: tree.sha,
+          parents: [headSha]
+        })
+      });
+      var newCommit = await newCommitRes.json();
+
+      // 6. Actualizar rama main
+      var patchRes = await fetch(base + '/git/refs/heads/main', {
+        method: 'PATCH', headers: headers,
+        body: JSON.stringify({ sha: newCommit.sha })
+      });
+      if (!patchRes.ok) throw new Error('Error actualizando rama');
+
+      btn.textContent = '!Publicado!';
+      btn.style.background = '#16a085';
+      setTimeout(function() {
+        btn.textContent = origText;
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+
+    } catch(e) {
+      alert('Error al guardar: ' + e.message);
+      btn.textContent = origText;
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
