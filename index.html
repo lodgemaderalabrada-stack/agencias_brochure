@@ -318,12 +318,19 @@
     }
     .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 8.5pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
     .rate-table-subnote { font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--cream-dim); margin-top: 2px; }
-    .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); flex: 1; }
+    /* col headers inside each table */
+    .rate-col-heads { display: flex; padding: 5px 16px 4px; border-bottom: 1px solid rgba(212,160,48,0.1); background: rgba(0,0,0,0.15); }
+    .rate-col-head { font-family: 'Cinzel', serif; font-size: 5.5pt; letter-spacing: .1em; color: var(--text-dim); text-transform: uppercase; font-weight: 600; }
+    .rate-col-head:first-child { flex: 1; }
+    .rate-col-head.pub { width: 72px; text-align: right; }
+    .rate-col-head.net { width: 72px; text-align: right; }
+    .rate-row { display: flex; align-items: center; padding: 7px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); flex: 1; }
     .rate-row:last-child { border-bottom: none; }
-    .rate-row-type { font-family: 'Inter', sans-serif; font-size: 9.5pt; color: var(--cream); }
-    .rate-row-type small { font-size: 7.5pt; color: var(--cream-dim); }
-    .rate-row-price { font-family: 'Cormorant Garamond', serif; font-size: 24pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
-    .rate-row-price sup { font-size: 10pt; color: var(--gold); vertical-align: super; }
+    .rate-row-type { flex: 1; font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream); line-height: 1.3; }
+    .rate-row-type small { font-size: 7pt; color: var(--cream-dim); display: block; }
+    .rate-row-pub { width: 72px; text-align: right; font-family: 'Inter', sans-serif; font-size: 8pt; color: var(--text-dim); text-decoration: line-through; }
+    .rate-row-price { width: 72px; text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 20pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+    .rate-row-price sup { font-size: 9pt; color: var(--gold); vertical-align: super; }
 
     /* service tiles */
     .services-heading {
@@ -451,7 +458,8 @@
       padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .char-table tr:last-child td { border-bottom: none; }
-    .char-table td:not(:first-child) { text-align: center; color: var(--gold); font-size: 10pt; font-weight: 600; }
+    .char-table td:first-child { font-weight: 600; color: var(--cream); }
+    .char-table td:last-child { text-align: center; color: var(--gold); font-size: 10pt; font-weight: 600; }
     /* notas importantes — page 3 */
     .notas-box {
       flex: 1; border: 1px solid rgba(212,160,48,0.22); border-radius: 8px;
@@ -726,25 +734,40 @@
             <div class="rate-table-header-title" data-editable>Con Ventilador</div>
           </div>
         </div>
-        <div class="rate-row">
-          <div class="rate-row-type" data-editable>Simple <small>(1 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>140</div>
+        <div class="rate-col-heads">
+          <div class="rate-col-head">Habitación</div>
+          <div class="rate-col-head pub">Precio pub.</div>
+          <div class="rate-col-head net">Neto agencia</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Doble/Matrimonial <small>(2 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>220</div>
+          <div class="rate-row-type">Individual<small>1 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/140</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>112</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Triple <small>(3 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>260</div>
+          <div class="rate-row-type">Doble<small>2 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/220</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>176</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Cuadruple <small>(4 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>300</div>
+          <div class="rate-row-type">Matrimonial<small>2 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/220</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>176</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Quintuple <small>(5 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>340</div>
+          <div class="rate-row-type">Triple<small>3 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/260</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>208</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type">Cuádruple<small>4 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/300</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>240</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type">Quíntuple<small>5 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/340</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>272</div>
         </div>
       </div>
 
@@ -757,21 +780,35 @@
             <div class="rate-table-subnote" data-editable>Habitaciones limitadas &middot; Consultar disponibilidad</div>
           </div>
         </div>
-        <div class="rate-row">
-          <div class="rate-row-type" data-editable>Simple <small>(1 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>180</div>
+        <div class="rate-col-heads">
+          <div class="rate-col-head">Habitación</div>
+          <div class="rate-col-head pub">Precio pub.</div>
+          <div class="rate-col-head net">Neto agencia</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Doble/Matrimonial <small>(2 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>260</div>
+          <div class="rate-row-type">Individual<small>1 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/180</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>144</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Triple <small>(3 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>300</div>
+          <div class="rate-row-type">Doble<small>2 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/260</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>208</div>
         </div>
         <div class="rate-row">
-          <div class="rate-row-type" data-editable>Cuadruple <small>(4 pax)</small></div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>340</div>
+          <div class="rate-row-type">Matrimonial<small>2 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/260</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>208</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type">Triple<small>3 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/300</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>240</div>
+        </div>
+        <div class="rate-row">
+          <div class="rate-row-type">Cuádruple<small>4 pax</small></div>
+          <div class="rate-row-pub" data-editable>S/340</div>
+          <div class="rate-row-price" data-editable><sup>S/</sup>272</div>
         </div>
       </div>
 
@@ -886,35 +923,40 @@
         <thead>
           <tr>
             <th data-editable>Tipo</th>
-            <th style="text-align:center;" data-editable>Ventilador</th>
-            <th style="text-align:center;" data-editable>Aire Acond.</th>
+            <th data-editable>Características</th>
+            <th style="text-align:center;" data-editable>PAX</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td data-editable>Simple</td>
-            <td data-editable>S/ 140</td>
-            <td data-editable>S/ 180</td>
+            <td data-editable>1 cama de 2 plazas</td>
+            <td style="text-align:center;" data-editable>1</td>
           </tr>
           <tr>
-            <td data-editable>Doble / Matrimonial</td>
-            <td data-editable>S/ 220</td>
-            <td data-editable>S/ 260</td>
+            <td data-editable>Doble</td>
+            <td data-editable>1 cama de 2 plazas + 1 cama de 1½ plaza</td>
+            <td style="text-align:center;" data-editable>2</td>
+          </tr>
+          <tr>
+            <td data-editable>Matrimonial</td>
+            <td data-editable>1 cama de 2 plazas</td>
+            <td style="text-align:center;" data-editable>2</td>
           </tr>
           <tr>
             <td data-editable>Triple</td>
-            <td data-editable>S/ 260</td>
-            <td data-editable>S/ 300</td>
+            <td data-editable>1 cama de 2 plazas + 2 camas de 1½ plaza</td>
+            <td style="text-align:center;" data-editable>3</td>
           </tr>
           <tr>
-            <td data-editable>Cuadruple</td>
-            <td data-editable>S/ 300</td>
-            <td data-editable>S/ 340</td>
+            <td data-editable>Cuádruple</td>
+            <td data-editable>1 cama de 2 plazas + 3 camas de 1½ plaza</td>
+            <td style="text-align:center;" data-editable>4</td>
           </tr>
           <tr>
-            <td data-editable>Quintuple</td>
-            <td data-editable>S/ 340</td>
-            <td data-editable>—</td>
+            <td data-editable>Quíntuple</td>
+            <td data-editable>1 cama de 2 plazas + 4 camas de 1½ plaza</td>
+            <td style="text-align:center;" data-editable>5</td>
           </tr>
         </tbody>
       </table>
