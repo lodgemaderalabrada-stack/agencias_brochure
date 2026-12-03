@@ -712,6 +712,7 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
     <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M3 Restaurante</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM3','M3')">Ajustar</button></div></div>
     <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M4 Piscina 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM4','M4')">Ajustar</button></div></div>
     <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M5 Piscina 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM5','M5')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 2 — Banner Tarifas</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP2banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP2banner','Banner Pág 2')">Ajustar</button></div></div>
     <div class="photo-row-item"><span class="photo-row-name">Pag 6 — Banner T&amp;C</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP6banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP6banner','Banner TC')">Ajustar</button></div></div>
   </div>
   <div class="sidebar-section" id="photoAdjSection" style="display:none;">
@@ -785,6 +786,10 @@ body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relati
   <!-- Mini-hero con foto -->
   <div class="p2-hero">
     <img src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/madera_labrada.jpg" class="p2-hero-img" id="imgP2banner" alt="Madera Labrada Lodge">
+    <div class="photo-overlay">
+      <button class="photo-overlay-btn" onclick="triggerPhoto('imgP2banner')">Cambiar foto</button>
+      <button class="photo-adj-btn" onclick="activatePhotoAdj('imgP2banner','Banner Pág 2')">Ajustar</button>
+    </div>
     <div class="p2-hero-overlay">
       <span class="p2-hero-badge" data-editable="">Tarifas para Agencias</span>
       <div class="p2-hero-title" data-editable="">Precios con<br>Comisión de Agencia</div>
