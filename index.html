@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
+<html lang="es"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Madera Labrada Lodge — Brochure Agencias</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     @page { size: A4 portrait; margin: 0; }
 
@@ -666,14 +667,14 @@
     .social-cell-label { font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .18em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 5px; font-weight: 600; }
     .social-cell-value { font-family: 'Inter', sans-serif; font-size: 9pt; font-weight: 500; color: var(--white); line-height: 1.4; }
   </style>
-</head>
-<body>
+<style data-glasp-print="rule">@media print{[data-glasp-print="hide"]{display:none !important}}</style></head>
+<body class="">
 
 <!-- TOOLBAR -->
 <div class="toolbar" id="toolbar">
   <span class="toolbar-logo">ML LODGE</span>
   <button class="btn-edit" id="btnEdit" onclick="toggleEdit()">Editar</button>
-  <button class="btn-save" id="btnSave" onclick="saveVersion()">Guardar</button>
+  <button class="btn-save" id="btnSave" onclick="saveVersion()" style="">Guardar</button>
   <button class="btn-pdf" onclick="optimizePrint()">Descargar PDF</button>
 </div>
 
@@ -681,7 +682,7 @@
 <div class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <h3>EDITOR</h3>
-    <button class="sidebar-close" onclick="toggleEdit()">&times;</button>
+    <button class="sidebar-close" onclick="toggleEdit()">×</button>
   </div>
   <div class="sidebar-section">
     <h4>Paginas</h4>
@@ -709,7 +710,7 @@
     <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M3 Restaurante</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM3')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM3','M3')">Ajustar</button></div></div>
     <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M4 Piscina 1</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM4')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM4','M4')">Ajustar</button></div></div>
     <div class="photo-row-item"><span class="photo-row-name">Pag 5 — M5 Piscina 2</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgM5')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgM5','M5')">Ajustar</button></div></div>
-    <div class="photo-row-item"><span class="photo-row-name">Pag 6 — Banner T&C</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP6banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP6banner','Banner TC')">Ajustar</button></div></div>
+    <div class="photo-row-item"><span class="photo-row-name">Pag 6 — Banner T&amp;C</span><div class="photo-row-actions"><button class="photo-action-btn" onclick="triggerPhoto('imgP6banner')">Cambiar</button><button class="photo-action-btn" onclick="activatePhotoAdj('imgP6banner','Banner TC')">Ajustar</button></div></div>
   </div>
   <div class="sidebar-section" id="photoAdjSection" style="display:none;">
     <h4>Ajustar encuadre</h4>
@@ -718,7 +719,7 @@
     <input type="range" class="adj-slider" min="0" max="100" value="50" id="adjX" oninput="updatePhotoAdj('x',this.value)">
     <label class="adj-label">Posicion vertical</label>
     <input type="range" class="adj-slider" min="0" max="100" value="50" id="adjY" oninput="updatePhotoAdj('y',this.value)">
-    <label class="adj-label">Zoom &middot; Ver todo &#8592; &#8594; Detalles</label>
+    <label class="adj-label">Zoom · Ver todo ← → Detalles</label>
     <input type="range" class="adj-slider" min="70" max="220" value="100" id="adjZoom" oninput="updatePhotoAdj('zoom',this.value)">
     <button class="adj-reset-btn" onclick="resetPhotoAdj()">Restablecer</button>
   </div>
@@ -732,7 +733,7 @@
 ================================================================ -->
 <div class="page page-cover" id="page1">
   <div class="cover-bg photo-wrap" id="wrapCover">
-    <img id="imgCover" src="./madera_labrada.jpg" alt="Vista aerea Lodge Madera Labrada">
+    <img id="imgCover" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/madera_labrada.jpg" alt="Vista aerea Lodge Madera Labrada">
     <div class="photo-overlay">
       <button class="photo-overlay-btn" onclick="triggerPhoto('imgCover')">Cambiar foto</button>
       <button class="photo-adj-btn" onclick="activatePhotoAdj('imgCover','Portada')">Ajustar encuadre</button>
@@ -741,15 +742,15 @@
   <div class="cover-overlay"></div>
 
   <div class="cover-topbar">
-    <span class="cover-topbar-name" data-editable>MADERA LABRADA LODGE</span>
-    <span class="cover-topbar-loc" data-editable>Tarapoto &nbsp;&middot;&nbsp; San Martin &nbsp;&middot;&nbsp; Peru</span>
+    <span class="cover-topbar-name" data-editable="">MADERA LABRADA LODGE</span>
+    <span class="cover-topbar-loc" data-editable="">Tarapoto &nbsp;·&nbsp; San Martin &nbsp;·&nbsp; Peru</span>
   </div>
 
   <div class="cover-main">
     <div class="cover-glass-card">
-      <div class="cover-badge" data-editable>Brochure para Agencias &nbsp;&middot;&nbsp; Tarapoto, Peru</div>
-      <div class="cover-title" data-editable>Tarifas para<br>Agencias de Viaje</div>
-      <div class="cover-tagline" data-editable>Comision del 20% sobre precio publicado</div>
+      <div class="cover-badge" data-editable="">Brochure para Agencias &nbsp;·&nbsp; Tarapoto, Peru</div>
+      <div class="cover-title" data-editable="">Tarifas para<br>Agencias de Viaje</div>
+      <div class="cover-tagline" data-editable="">Descuento del 20% sobre precio publicado</div>
       <div class="gold-rule-short"></div>
     </div>
   </div>
@@ -757,19 +758,19 @@
   <div class="cover-contact-bar">
     <div class="cover-contact-item">
       <span class="contact-label">WhatsApp</span>
-      <span class="contact-value" data-editable>+51 975 464 923<br>+51 975 464 878</span>
+      <span class="contact-value" data-editable="">+51 975 464 923<br>+51 975 464 878</span>
     </div>
     <div class="cover-contact-item">
       <span class="contact-label">Correo</span>
-      <span class="contact-value" data-editable>maderalabrada<br>@hotmail.com</span>
+      <span class="contact-value" data-editable="">maderalabrada<br>@hotmail.com</span>
     </div>
     <div class="cover-contact-item">
       <span class="contact-label">Comision</span>
-      <span class="contact-value" data-editable>20% sobre<br>precio publicado</span>
+      <span class="contact-value" data-editable="">20% sobre<br>precio publicado</span>
     </div>
     <div class="cover-contact-item">
       <span class="contact-label">Horario</span>
-      <span class="contact-value" data-editable>Check-in 2:00 p.m.<br>Check-out 12:00 p.m.</span>
+      <span class="contact-value" data-editable="">Check-in 2:00 p.m.<br>Check-out 12:00 p.m.</span>
     </div>
   </div>
 </div>
@@ -781,10 +782,10 @@
 
   <!-- Mini-hero con foto -->
   <div class="p2-hero">
-    <img src="./madera_labrada.jpg" class="p2-hero-img" id="imgP2banner" alt="Madera Labrada Lodge">
+    <img src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/madera_labrada.jpg" class="p2-hero-img" id="imgP2banner" alt="Madera Labrada Lodge">
     <div class="p2-hero-overlay">
-      <span class="p2-hero-badge" data-editable>Tarifas para Agencias</span>
-      <div class="p2-hero-title" data-editable>Precios con<br>Comisión de Agencia</div>
+      <span class="p2-hero-badge" data-editable="">Tarifas para Agencias</span>
+      <div class="p2-hero-title" data-editable="">Precios con<br>Comisión de Agencia</div>
     </div>
   </div>
 
@@ -793,8 +794,7 @@
     <!-- Aviso de comision -->
     <div class="commission-banner">
       <div class="commission-banner-icon">20%</div>
-      <div class="commission-banner-text" data-editable>
-        <strong>Comision del 20% sobre precio publicado</strong> &middot; Tarifa neta = precio publicado &times; 0.80 &middot; Vigente para temporada alta y baja, nacionales y extranjeros
+      <div class="commission-banner-text" data-editable=""><strong>Descuento del 20% sobre precio publicado</strong> · Tarifa neta = precio publicado × 0.80 · Vigente para temporada alta y baja, nacionales y extranjeros
       </div>
     </div>
 
@@ -804,9 +804,9 @@
       <!-- Tabla 1: Con Ventilador -->
       <div class="rate-table">
         <div class="rate-table-header">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"/><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"/><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"/><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"/><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"></circle><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"></path><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"></path><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"></path><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"></path></svg>
           <div>
-            <div class="rate-table-header-title" data-editable>Con Ventilador</div>
+            <div class="rate-table-header-title" data-editable="">Con Ventilador</div>
           </div>
         </div>
         <div class="rate-col-heads">
@@ -816,43 +816,43 @@
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Individual<small>1 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/140</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>112</div>
+          <div class="rate-row-pub" data-editable="">S/140</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>112</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Doble<small>2 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/220</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>176</div>
+          <div class="rate-row-pub" data-editable="">S/220</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>176</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Matrimonial<small>2 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/220</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>176</div>
+          <div class="rate-row-pub" data-editable="">S/220</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>176</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Triple<small>3 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/260</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>208</div>
+          <div class="rate-row-pub" data-editable="">S/260</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>208</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Cuádruple<small>4 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/300</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>240</div>
+          <div class="rate-row-pub" data-editable="">S/300</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>240</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Quíntuple<small>5 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/340</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>272</div>
+          <div class="rate-row-pub" data-editable="">S/340</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>272</div>
         </div>
       </div>
 
       <!-- Tabla 2: Con Aire Acondicionado -->
       <div class="rate-table">
         <div class="rate-table-header">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="2" x2="10" y2="18"/><line x1="2" y1="10" x2="18" y2="10"/><line x1="4.9" y1="4.9" x2="15.1" y2="15.1"/><line x1="15.1" y1="4.9" x2="4.9" y2="15.1"/><circle cx="10" cy="10" r="2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="10" y1="2" x2="10" y2="18"></line><line x1="2" y1="10" x2="18" y2="10"></line><line x1="4.9" y1="4.9" x2="15.1" y2="15.1"></line><line x1="15.1" y1="4.9" x2="4.9" y2="15.1"></line><circle cx="10" cy="10" r="2"></circle></svg>
           <div>
-            <div class="rate-table-header-title" data-editable>Con Aire Acondicionado</div>
-            <div class="rate-table-subnote" data-editable>Habitaciones limitadas &middot; Consultar disponibilidad</div>
+            <div class="rate-table-header-title" data-editable="">Con Aire Acondicionado</div>
+            <div class="rate-table-subnote" data-editable="">Habitaciones limitadas · Consultar disponibilidad</div>
           </div>
         </div>
         <div class="rate-col-heads">
@@ -862,28 +862,28 @@
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Individual<small>1 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/180</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>144</div>
+          <div class="rate-row-pub" data-editable="">S/180</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>144</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Doble<small>2 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/260</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>208</div>
+          <div class="rate-row-pub" data-editable="">S/260</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>208</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Matrimonial<small>2 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/260</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>208</div>
+          <div class="rate-row-pub" data-editable="">S/260</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>208</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Triple<small>3 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/300</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>240</div>
+          <div class="rate-row-pub" data-editable="">S/300</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>240</div>
         </div>
         <div class="rate-row">
           <div class="rate-row-type">Cuádruple<small>4 pax</small></div>
-          <div class="rate-row-pub" data-editable>S/340</div>
-          <div class="rate-row-price" data-editable><sup>S/</sup>272</div>
+          <div class="rate-row-pub" data-editable="">S/340</div>
+          <div class="rate-row-price" data-editable=""><sup>S/</sup>272</div>
         </div>
       </div>
 
@@ -893,58 +893,58 @@
 
     <!-- Incluye toda reserva -->
     <div>
-      <div class="services-heading" data-editable>Incluye toda reserva</div>
+      <div class="services-heading" data-editable="">Incluye toda reserva</div>
       <div class="services-tiles">
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h10v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"/><path d="M14 9h1a2 2 0 010 4h-1"/><path d="M7 5c0-1 1-1.5 1-2.5M10 5c0-1 1-1.5 1-2.5"/></svg>
-          <span class="svc-tile-name" data-editable>Desayuno</span>
-          <span class="svc-tile-desc" data-editable>Continental cada manana</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h10v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"></path><path d="M14 9h1a2 2 0 010 4h-1"></path><path d="M7 5c0-1 1-1.5 1-2.5M10 5c0-1 1-1.5 1-2.5"></path></svg>
+          <span class="svc-tile-name" data-editable="">Desayuno</span>
+          <span class="svc-tile-desc" data-editable="">Continental cada manana</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 3h12l-5.5 7V17"/><path d="M6.5 17h7"/><circle cx="14" cy="5" r="1" fill="var(--gold)" stroke="none"/></svg>
-          <span class="svc-tile-name" data-editable>Coctel</span>
-          <span class="svc-tile-desc" data-editable>Bienvenida al llegar</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 3h12l-5.5 7V17"></path><path d="M6.5 17h7"></path><circle cx="14" cy="5" r="1" fill="var(--gold)" stroke="none"></circle></svg>
+          <span class="svc-tile-name" data-editable="">Coctel</span>
+          <span class="svc-tile-desc" data-editable="">Bienvenida al llegar</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"/><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"/><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"/><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"/><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"/></svg>
-          <span class="svc-tile-name" data-editable>Piscina</span>
-          <span class="svc-tile-desc" data-editable>9am - 10pm</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="2"></circle><path d="M10 8c0-3-1.5-5-3-5a2.5 2.5 0 000 5c1 0 2-.5 3-2"></path><path d="M12 10c3 0 5-1.5 5-3a2.5 2.5 0 00-5 0c0 1-.5 2-2 3"></path><path d="M10 12c0 3 1.5 5 3 5a2.5 2.5 0 000-5c-1 0-2 .5-3 2"></path><path d="M8 10c-3 0-5 1.5-5 3a2.5 2.5 0 005 0c0-1 .5-2 2-3"></path></svg>
+          <span class="svc-tile-name" data-editable="">Piscina</span>
+          <span class="svc-tile-desc" data-editable="">9am - 10pm</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="16" height="11" rx="1.5"/><path d="M7 18h6M10 16v2"/><path d="M5 2.5l5 2.5 5-2.5"/></svg>
-          <span class="svc-tile-name" data-editable>TV Cable</span>
-          <span class="svc-tile-desc" data-editable>LED 32" en habitacion</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="5" width="16" height="11" rx="1.5"></rect><path d="M7 18h6M10 16v2"></path><path d="M5 2.5l5 2.5 5-2.5"></path></svg>
+          <span class="svc-tile-name" data-editable="">TV Cable</span>
+          <span class="svc-tile-desc" data-editable="">LED 32" en habitacion</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2a5 5 0 00-5 5v3h10V7a5 5 0 00-5-5z"/><path d="M5 10v7"/><path d="M15 10v7"/><path d="M5 17h10"/><path d="M8 13v2M10 12v3M12 13v2"/></svg>
-          <span class="svc-tile-name" data-editable>Agua Caliente</span>
-          <span class="svc-tile-desc" data-editable>Fria y caliente</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M10 2a5 5 0 00-5 5v3h10V7a5 5 0 00-5-5z"></path><path d="M5 10v7"></path><path d="M15 10v7"></path><path d="M5 17h10"></path><path d="M8 13v2M10 12v3M12 13v2"></path></svg>
+          <span class="svc-tile-name" data-editable="">Agua Caliente</span>
+          <span class="svc-tile-desc" data-editable="">Fria y caliente</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7.5a10 10 0 0115 0"/><path d="M5.5 10.5a6 6 0 019 0"/><path d="M8.5 13.5a2 2 0 013 0"/><circle cx="10" cy="16.5" r="1" fill="var(--gold)" stroke="none"/></svg>
-          <span class="svc-tile-name" data-editable>WiFi</span>
-          <span class="svc-tile-desc" data-editable>En todas las areas</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M2.5 7.5a10 10 0 0115 0"></path><path d="M5.5 10.5a6 6 0 019 0"></path><path d="M8.5 13.5a2 2 0 013 0"></path><circle cx="10" cy="16.5" r="1" fill="var(--gold)" stroke="none"></circle></svg>
+          <span class="svc-tile-name" data-editable="">WiFi</span>
+          <span class="svc-tile-desc" data-editable="">En todas las areas</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h10v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"/><path d="M14 9h1a2 2 0 010 4h-1"/><path d="M10 7V4M7 4h6"/></svg>
-          <span class="svc-tile-name" data-editable>Bano Privado</span>
-          <span class="svc-tile-desc" data-editable>En cada habitacion</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M4 7h10v7a2 2 0 01-2 2H6a2 2 0 01-2-2V7z"></path><path d="M14 9h1a2 2 0 010 4h-1"></path><path d="M10 7V4M7 4h6"></path></svg>
+          <span class="svc-tile-name" data-editable="">Bano Privado</span>
+          <span class="svc-tile-desc" data-editable="">En cada habitacion</span>
         </div>
         <div class="svc-tile">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="3" y2="17"/><line x1="17" y1="6" x2="17" y2="17"/><path d="M3 9c3.5 5 10.5 5 14 0"/><path d="M3 6c3 1 11 1 14 0"/></svg>
-          <span class="svc-tile-name" data-editable>Hamacas</span>
-          <span class="svc-tile-desc" data-editable>En balcones privados</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="3" y2="17"></line><line x1="17" y1="6" x2="17" y2="17"></line><path d="M3 9c3.5 5 10.5 5 14 0"></path><path d="M3 6c3 1 11 1 14 0"></path></svg>
+          <span class="svc-tile-name" data-editable="">Hamacas</span>
+          <span class="svc-tile-desc" data-editable="">En balcones privados</span>
         </div>
       </div>
     </div>
 
     <!-- Check-in strip -->
     <div class="checkin-strip">
-      <div class="ci-cell"><span class="ci-label">Check-In</span><span class="ci-value" data-editable>2:00 pm</span></div>
-      <div class="ci-cell"><span class="ci-label">Check-Out</span><span class="ci-value" data-editable>12:00 pm</span></div>
-      <div class="ci-cell"><span class="ci-label">Ninos 0-3 anos</span><span class="ci-value" style="font-size:13pt;" data-editable>No pagan</span></div>
-      <div class="ci-cell"><span class="ci-label">Early Check-In</span><span class="ci-value" style="font-size:13pt;" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
-      <div class="ci-cell"><span class="ci-label">Late Check-Out</span><span class="ci-value" style="font-size:13pt;" data-editable>S/ 60</span><span class="ci-note">adicional</span></div>
+      <div class="ci-cell"><span class="ci-label">Check-In</span><span class="ci-value" data-editable="">2:00 pm</span></div>
+      <div class="ci-cell"><span class="ci-label">Check-Out</span><span class="ci-value" data-editable="">12:00 pm</span></div>
+      <div class="ci-cell"><span class="ci-label">Ninos 0-3 anos</span><span class="ci-value" style="font-size:13pt;" data-editable="">No pagan</span></div>
+      <div class="ci-cell"><span class="ci-label">Early Check-In</span><span class="ci-value" style="font-size:13pt;" data-editable="">S/ 60</span><span class="ci-note">adicional</span></div>
+      <div class="ci-cell"><span class="ci-label">Late Check-Out</span><span class="ci-value" style="font-size:13pt;" data-editable="">S/ 60</span><span class="ci-note">adicional</span></div>
     </div>
 
   </div>
@@ -952,7 +952,7 @@
   <div class="page-footer">
     <span class="footer-name">MADERA LABRADA LODGE</span>
     <div class="footer-line"></div>
-    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+    <span class="footer-phone">+51 975 464 923 &nbsp;·&nbsp; +51 975 464 878</span>
   </div>
 </div>
 
@@ -964,46 +964,46 @@
 
     <!-- Encabezado -->
     <div class="reserva-page-header">
-      <span class="reserva-page-label" data-editable>Madera Labrada Lodge</span>
-      <div class="reserva-page-title" data-editable>Información<br>para Reservar</div>
+      <span class="reserva-page-label" data-editable="">Madera Labrada Lodge</span>
+      <div class="reserva-page-title" data-editable="">Información<br>para Reservar</div>
     </div>
 
     <div class="gold-rule"></div>
 
     <!-- Datos para reservar -->
     <div class="reserva-bloque">
-      <div class="reserva-bloque-titulo" data-editable>Los pedidos de reserva deben incluir la siguiente información:</div>
+      <div class="reserva-bloque-titulo" data-editable="">Los pedidos de reserva deben incluir la siguiente información:</div>
       <ul class="reserva-lista-grande">
-        <li data-editable>Nombre completo del huésped</li>
-        <li data-editable>DNI, Carné de Extranjería o Pasaporte</li>
-        <li data-editable>Celular de contacto</li>
-        <li data-editable>Tipo de habitación</li>
-        <li data-editable>Fechas de entrada y salida</li>
+        <li data-editable="">Nombre completo del huésped</li>
+        <li data-editable="">DNI, Carné de Extranjería o Pasaporte</li>
+        <li data-editable="">Celular de contacto</li>
+        <li data-editable="">Tipo de habitación</li>
+        <li data-editable="">Fechas de entrada y salida</li>
       </ul>
     </div>
 
     <div class="gold-rule"></div>
 
     <!-- Texto de pago destacado -->
-    <div class="reserva-pago-aviso" data-editable>
+    <div class="reserva-pago-aviso" data-editable="">
       Toda reserva se hace efectiva al depositarse el 50% del monto cotizado a los siguientes medios de pago:
     </div>
 
     <!-- Tarjetas de pago -->
     <div class="reserva-pago-cards">
       <div class="pago-card">
-        <div class="pago-card-header" data-editable>Banco de Crédito del Perú (BCP)</div>
+        <div class="pago-card-header" data-editable="">Banco de Crédito del Perú (BCP)</div>
         <div class="pago-card-body">
-          <div class="pago-detail"><span class="pago-label">N° de Cuenta</span><span class="pago-value" data-editable>550-03875919-0-03</span></div>
-          <div class="pago-detail"><span class="pago-label">CCI</span><span class="pago-value" data-editable>00255010387591900325</span></div>
-          <div class="pago-detail"><span class="pago-label">A nombre de</span><span class="pago-value" data-editable>Madera Labrada SAC</span></div>
+          <div class="pago-detail"><span class="pago-label">N° de Cuenta</span><span class="pago-value" data-editable="">550-03875919-0-03</span></div>
+          <div class="pago-detail"><span class="pago-label">CCI</span><span class="pago-value" data-editable="">00255010387591900325</span></div>
+          <div class="pago-detail"><span class="pago-label">A nombre de</span><span class="pago-value" data-editable="">Madera Labrada SAC</span></div>
         </div>
       </div>
       <div class="pago-card pago-card-yape">
-        <div class="pago-card-header" data-editable>Yape</div>
+        <div class="pago-card-header" data-editable="">Yape</div>
         <div class="pago-card-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;">
-          <div class="pago-yape-num" data-editable>975 464 878</div>
-          <div class="pago-yape-titular" data-editable>Madera Labrada S.A.C.</div>
+          <div class="pago-yape-num" data-editable="">975 464 878</div>
+          <div class="pago-yape-titular" data-editable="">Madera Labrada S.A.C.</div>
         </div>
       </div>
     </div>
@@ -1011,7 +1011,7 @@
     <div class="gold-rule"></div>
 
     <!-- Características de habitaciones -->
-    <div class="reserva-bloque-titulo" data-editable>Características de las Habitaciones</div>
+    <div class="reserva-bloque-titulo" data-editable="">Características de las Habitaciones</div>
     <table class="carac-table">
       <thead>
         <tr>
@@ -1022,34 +1022,34 @@
       </thead>
       <tbody>
         <tr>
-          <td class="carac-td-tipo" data-editable>Simple</td>
-          <td data-editable>1 cama de 2 plazas</td>
-          <td class="carac-td-pax" data-editable>1</td>
+          <td class="carac-td-tipo" data-editable="">Simple</td>
+          <td data-editable="">1 cama de 2 plazas</td>
+          <td class="carac-td-pax" data-editable="">1</td>
         </tr>
         <tr>
-          <td class="carac-td-tipo" data-editable>Doble</td>
-          <td data-editable>1 cama de 2 plazas + 1 cama de 1½ plaza</td>
-          <td class="carac-td-pax" data-editable>2</td>
+          <td class="carac-td-tipo" data-editable="">Doble</td>
+          <td data-editable="">1 cama de 2 plazas + 1 cama de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable="">2</td>
         </tr>
         <tr>
-          <td class="carac-td-tipo" data-editable>Matrimonial</td>
-          <td data-editable>1 cama de 2 plazas</td>
-          <td class="carac-td-pax" data-editable>2</td>
+          <td class="carac-td-tipo" data-editable="">Matrimonial</td>
+          <td data-editable="">1 cama de 2 plazas</td>
+          <td class="carac-td-pax" data-editable="">2</td>
         </tr>
         <tr>
-          <td class="carac-td-tipo" data-editable>Triple</td>
-          <td data-editable>1 cama de 2 plazas + 2 camas de 1½ plaza</td>
-          <td class="carac-td-pax" data-editable>3</td>
+          <td class="carac-td-tipo" data-editable="">Triple</td>
+          <td data-editable="">1 cama de 2 plazas + 2 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable="">3</td>
         </tr>
         <tr>
-          <td class="carac-td-tipo" data-editable>Cuádruple</td>
-          <td data-editable>1 cama de 2 plazas + 3 camas de 1½ plaza</td>
-          <td class="carac-td-pax" data-editable>4</td>
+          <td class="carac-td-tipo" data-editable="">Cuádruple</td>
+          <td data-editable="">1 cama de 2 plazas + 3 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable="">4</td>
         </tr>
         <tr>
-          <td class="carac-td-tipo" data-editable>Quíntuple</td>
-          <td data-editable>1 cama de 2 plazas + 4 camas de 1½ plaza</td>
-          <td class="carac-td-pax" data-editable>5</td>
+          <td class="carac-td-tipo" data-editable="">Quíntuple</td>
+          <td data-editable="">1 cama de 2 plazas + 4 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable="">5</td>
         </tr>
       </tbody>
     </table>
@@ -1060,11 +1060,11 @@
     <div class="notas-box">
       <div class="notas-box-title">Notas Importantes</div>
       <div class="notas-items">
-        <div class="nota-item" data-editable>Tarjetas de crédito/débito: cargo adicional del 5%. No se aceptan tarjetas del Banco de la Nación.</div>
-        <div class="nota-item" data-editable>El saldo restante se cancela al check-in. No se realizan devoluciones por salida anticipada.</div>
-        <div class="nota-item" data-editable>Enviar comprobante al WhatsApp +51 975 464 923. Sin confirmación, la reserva no queda validada.</div>
-        <div class="nota-item" data-editable>Cambios de fecha sujetos a disponibilidad con al menos 48 horas de anticipación.</div>
-        <div class="nota-item" data-editable>La comisión del 20% ya está descontada en las tarifas netas. No aplicar descuento adicional.</div>
+        <div class="nota-item" data-editable="">Tarjetas de crédito/débito: cargo adicional del 5%. No se aceptan tarjetas del Banco de la Nación.</div>
+        <div class="nota-item" data-editable="">El saldo restante se cancela al check-in. No se realizan devoluciones por salida anticipada.</div>
+        <div class="nota-item" data-editable="">Enviar comprobante al WhatsApp +51 975 464 923. Sin confirmación, la reserva no queda validada.</div>
+        <div class="nota-item" data-editable="">Cambios de fecha sujetos a disponibilidad con al menos 48 horas de anticipación.</div>
+        <div class="nota-item" data-editable="">La comisión del 20% ya está descontada en las tarifas netas. No aplicar descuento adicional.</div>
       </div>
     </div>
 
@@ -1073,7 +1073,7 @@
   <div class="page-footer">
     <span class="footer-name">MADERA LABRADA LODGE</span>
     <div class="footer-line"></div>
-    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+    <span class="footer-phone">+51 975 464 923 &nbsp;·&nbsp; +51 975 464 878</span>
   </div>
 </div>
 
@@ -1082,8 +1082,8 @@
 ================================================================ -->
 <div class="page" id="pageHab">
   <div class="p3-header">
-    <span class="p3-header-label" data-editable>Nuestras Habitaciones</span>
-    <span class="p3-header-title" data-editable>Tipos de Habitacion</span>
+    <span class="p3-header-label" data-editable="">Nuestras Habitaciones</span>
+    <span class="p3-header-title" data-editable="">Tipos de Habitacion</span>
   </div>
 
   <div class="hab-grid" id="habGrid">
@@ -1094,8 +1094,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH1')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH1','H1')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Matrimonial</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Matrimonial</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH2">
@@ -1104,8 +1104,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH2')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH2','H2')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Matrimonial</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Matrimonial</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH3">
@@ -1114,8 +1114,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH3')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH3','H3')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Doble</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Doble</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH4">
@@ -1124,8 +1124,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH4')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH4','H4')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Doble</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Doble</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH5">
@@ -1134,8 +1134,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH5')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH5','H5')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Doble</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Doble</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH6">
@@ -1144,8 +1144,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH6')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH6','H6')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Doble &middot; Aire Acond.</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Doble · Aire Acond.</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH7">
@@ -1154,8 +1154,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH7')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH7','H7')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Triple</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Triple</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH8">
@@ -1164,8 +1164,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH8')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH8','H8')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Quintuple</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Quintuple</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <div class="hab-cell" id="wrapH9">
@@ -1174,8 +1174,8 @@
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH9')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH9','H9')">Ajustar</button>
       </div>
-      <div class="hab-label"><span class="hab-label-type" data-editable>Quintuple</span></div>
-      <button class="remove-photo-btn" onclick="removeHabCell(this)">&#10005;</button>
+      <div class="hab-label"><span class="hab-label-type" data-editable="">Quintuple</span></div>
+      <button class="remove-photo-btn" onclick="removeHabCell(this)">✕</button>
     </div>
 
     <button class="add-photo-btn" onclick="addHabPhoto()">+ Agregar foto</button>
@@ -1187,26 +1187,26 @@
 ================================================================ -->
 <div class="page" id="page5">
   <div class="p3-header">
-    <span class="p3-header-label" data-editable>Nuestros espacios</span>
-    <span class="p3-header-title" data-editable>Instalaciones del Lodge</span>
+    <span class="p3-header-label" data-editable="">Nuestros espacios</span>
+    <span class="p3-header-title" data-editable="">Instalaciones del Lodge</span>
   </div>
   <div class="photo-mosaic">
     <div class="mosaic-row r1" style="display:flex;">
       <div class="mosaic-cell" style="flex:1;" id="wrapM1">
-        <img id="imgM1" src="./instalacion_1.jpeg" alt="Instalaciones del Lodge">
+        <img id="imgM1" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/instalacion_1.jpeg" alt="Instalaciones del Lodge">
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM1')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM1','M1')">Ajustar</button>
         </div>
-        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">✕</button>
       </div>
       <div class="mosaic-cell" style="flex:1;" id="wrapM2">
-        <img id="imgM2" src="./instalacion_2.jpeg" alt="Instalaciones del Lodge">
+        <img id="imgM2" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/instalacion_2.jpeg" alt="Instalaciones del Lodge">
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM2')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM2','M2')">Ajustar</button>
         </div>
-        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">✕</button>
       </div>
     </div>
     <div class="mosaic-gap"></div>
@@ -1217,7 +1217,7 @@
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM3')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM3','M3')">Ajustar</button>
         </div>
-        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">✕</button>
       </div>
     </div>
     <div class="mosaic-gap"></div>
@@ -1228,7 +1228,7 @@
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM4')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM4','M4')">Ajustar</button>
         </div>
-        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">✕</button>
       </div>
       <div class="mosaic-cell" style="flex:1;" id="wrapM5">
         <img id="imgM5" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/piscina_02.jpeg" alt="Piscina">
@@ -1236,7 +1236,7 @@
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM5')">Cambiar foto</button>
           <button class="photo-adj-btn" onclick="activatePhotoAdj('imgM5','M5')">Ajustar</button>
         </div>
-        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
+        <button class="remove-photo-btn" onclick="removeMosaicCell(this)">✕</button>
       </div>
     </div>
   </div>
@@ -1244,7 +1244,7 @@
   <div class="page-footer">
     <span class="footer-name">MADERA LABRADA LODGE</span>
     <div class="footer-line"></div>
-    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+    <span class="footer-phone">+51 975 464 923 &nbsp;·&nbsp; +51 975 464 878</span>
   </div>
 </div>
 
@@ -1263,9 +1263,9 @@
     </div>
     <div class="p5-banner-overlay"></div>
     <div class="p5-banner-title">
-      <span class="p5-banner-label" data-editable>Condiciones de la reserva</span>
-      <div class="p5-banner-h" data-editable>Terminos y<br>Condiciones</div>
-      <span class="p5-banner-sub" data-editable>Madera Labrada Lodge &nbsp;&middot;&nbsp; Agencias de Viaje &nbsp;&middot;&nbsp; Tarapoto, Peru</span>
+      <span class="p5-banner-label" data-editable="">Condiciones de la reserva</span>
+      <div class="p5-banner-h" data-editable="">Terminos y<br>Condiciones</div>
+      <span class="p5-banner-sub" data-editable="">Madera Labrada Lodge &nbsp;·&nbsp; Agencias de Viaje &nbsp;·&nbsp; Tarapoto, Peru</span>
     </div>
   </div>
 
@@ -1273,74 +1273,74 @@
     <div class="term-item">
       <span class="term-num">1</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Incluye la reserva</span>
-        <span class="term-desc" data-editable>Desayuno continental, coctel de bienvenida, refresco para ninos, acceso a piscina e instalaciones del Lodge. Todas las habitaciones incluyen agua fria-caliente, TV cable LED 32", bano privado, WiFi y hamacas en balcon.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Incluye la reserva</span>
+        <span class="term-desc" data-editable="" contenteditable="true">Desayuno continental, coctel de bienvenida, refresco para ninos, acceso a piscina e instalaciones del Lodge. Todas las habitaciones incluyen agua fria-caliente, TV cable LED 32", bano privado, WiFi y hamacas en balcon.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">2</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Check-in y Check-out</span>
-        <span class="term-desc" data-editable>Ingreso: 2:00 p.m. &middot; Salida: 12:00 p.m. Early check-in y late check-out sujetos a disponibilidad; costo adicional S/ 60 por habitacion.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Check-in y Check-out</span>
+        <span class="term-desc" data-editable="" contenteditable="true">Ingreso: 2:00 p.m. · Salida: 12:00 p.m. Early check-in y late check-out sujetos a disponibilidad; costo adicional S/ 60 por habitacion.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">3</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Reserva y pago</span>
-        <span class="term-desc" data-editable>Se requiere 50% de adelanto por BCP (Cta. 550-03875919-0-03 / CCI: 00255010387591900325 / A nombre de: Madera Labrada SAC) o Yape (975 464 878). Saldo cancelado al check-in.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Reserva y pago</span>
+        <span class="term-desc" data-editable="" contenteditable="true">Se requiere 50% de adelanto por BCP (Cta. 550-03875919-0-03 / CCI: 00255010387591900325 / A nombre de: Madera Labrada SAC) o Yape (975 464 878). Saldo cancelado al check-in.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">4</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Confirmacion</span>
-        <span class="term-desc" data-editable>La reserva se confirma unicamente al notificar el voucher de transferencia o deposito al establecimiento. Sin notificacion, la reserva no queda validada.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Confirmacion</span>
+        <span class="term-desc" data-editable="" contenteditable="true">La reserva se confirma unicamente al notificar el voucher de transferencia o deposito al establecimiento. Sin notificacion, la reserva no queda validada.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">5</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Ninos</span>
-        <span class="term-desc" data-editable>De 0 a 3 anos: libre de pago compartiendo cama con sus padres (requiere documento de identidad). De 4 a 17 anos: se considera adulto y paga tarifa completa.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Ninos</span>
+        <span class="term-desc" data-editable="" contenteditable="true">De 0 a 3 anos: libre de pago compartiendo cama con sus padres (requiere documento de identidad). De 4 a 17 anos: se considera adulto y paga tarifa completa.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">6</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Comision de agencia</span>
-        <span class="term-desc" data-editable>La comision es del 20% sobre el precio publicado. El neto de agencia es el precio final a cobrar. Las tarifas aplican para temporada alta y baja, pasajeros nacionales y extranjeros.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Comision de agencia</span>
+        <span class="term-desc" data-editable="" contenteditable="true">La comision es del 20% sobre el precio publicado. El neto de agencia es el precio final a cobrar. Las tarifas aplican para temporada alta y baja, pasajeros nacionales y extranjeros.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">7</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Cancelaciones</span>
-        <span class="term-desc" data-editable>Cancelacion por cualquier motivo no aplica devolucion del deposito. Si el huesped no se presenta en la fecha reservada sin comunicacion previa, el deposito no es reembolsable.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Cancelaciones</span>
+        <span class="term-desc" data-editable="" contenteditable="true">Cancelacion por cualquier motivo no aplica devolucion del deposito. Si el huesped no se presenta en la fecha reservada sin comunicacion previa, el deposito no es reembolsable.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">8</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Reprogramacion</span>
-        <span class="term-desc" data-editable>Solo por motivos de salud con documentacion requerida. Cambio de fecha: maximo 1 vez dentro del ano, con 30 dias de anticipacion.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Reprogramacion</span>
+        <span class="term-desc" data-editable="" contenteditable="true">Solo por motivos de salud con documentacion requerida. Cambio de fecha: maximo 1 vez dentro del ano, con 30 dias de anticipacion.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
     <div class="term-item">
       <span class="term-num">9</span>
       <div class="term-body">
-        <span class="term-title" data-editable>Privacidad y aceptacion</span>
-        <span class="term-desc" data-editable>Datos personales tratados con confidencialidad segun Ley N.&#186; 29733. Al confirmar la reserva, la agencia y el huesped aceptan en su totalidad los presentes Terminos y Condiciones.</span>
+        <span class="term-title" data-editable="" contenteditable="true">Privacidad y aceptacion</span>
+        <span class="term-desc" data-editable="" contenteditable="true">Datos personales tratados con confidencialidad segun Ley N.º 29733. Al confirmar la reserva, la agencia y el huesped aceptan en su totalidad los presentes Terminos y Condiciones.</span>
       </div>
-      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">&#10005;</button>
+      <button class="remove-item-btn" onclick="removeTerm(this)" style="align-self:flex-start;margin-top:2px;">✕</button>
     </div>
   </div>
 
@@ -1350,32 +1350,32 @@
 
   <div class="social-block">
     <div class="gold-rule" style="margin-bottom:8px;"></div>
-    <div class="social-title" data-editable>Siguenos y contactanos</div>
+    <div class="social-title" data-editable="">Siguenos y contactanos</div>
     <div class="social-grid">
       <div class="social-cell">
-        <svg width="24" height="24" viewBox="0 0 20 20" fill="var(--gold)"><path d="M11 10h2.5l.5-3H11V5.5c0-.9.4-1.5 1.5-1.5H14V1.3A17 17 0 0011.9 1C9.4 1 8 2.4 8 5.2V7H5.5v3H8v9h3v-9z"/></svg>
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="var(--gold)"><path d="M11 10h2.5l.5-3H11V5.5c0-.9.4-1.5 1.5-1.5H14V1.3A17 17 0 0011.9 1C9.4 1 8 2.4 8 5.2V7H5.5v3H8v9h3v-9z"></path></svg>
         <span class="social-cell-label">Facebook</span>
-        <span class="social-cell-value" data-editable>Madera Labrada LODGE</span>
+        <span class="social-cell-value" data-editable="">Madera Labrada LODGE</span>
       </div>
       <div class="social-cell">
-        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="4"/><circle cx="10" cy="10" r="4"/><circle cx="15" cy="5" r="1" fill="var(--gold)" stroke="none"/></svg>
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="4"></rect><circle cx="10" cy="10" r="4"></circle><circle cx="15" cy="5" r="1" fill="var(--gold)" stroke="none"></circle></svg>
         <span class="social-cell-label">Instagram</span>
-        <span class="social-cell-value" data-editable>@maderalabrada_lodge</span>
+        <span class="social-cell-value" data-editable="">@maderalabrada_lodge</span>
       </div>
       <div class="social-cell">
-        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M9 15a4 4 0 100-8 4 4 0 000 8z"/><path d="M13 1v9"/><path d="M13 4a4 4 0 004 4"/></svg>
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><path d="M9 15a4 4 0 100-8 4 4 0 000 8z"></path><path d="M13 1v9"></path><path d="M13 4a4 4 0 004 4"></path></svg>
         <span class="social-cell-label">TikTok</span>
-        <span class="social-cell-value" data-editable>@hotelmaderalabrada</span>
+        <span class="social-cell-value" data-editable="">@hotelmaderalabrada</span>
       </div>
       <div class="social-cell">
-        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M7 8c0 4 5 7 7 5l-1-2-2 .5c-1-1-2-2.5-2.5-4L9 7 7 6z"/></svg>
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"></circle><path d="M7 8c0 4 5 7 7 5l-1-2-2 .5c-1-1-2-2.5-2.5-4L9 7 7 6z"></path></svg>
         <span class="social-cell-label">WhatsApp</span>
-        <span class="social-cell-value" data-editable>+51 975 464 923</span>
+        <span class="social-cell-value" data-editable="">+51 975 464 923</span>
       </div>
       <div class="social-cell">
-        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M2 10h16"/><path d="M10 2a14 14 0 010 16"/><path d="M10 2a14 14 0 000 16"/></svg>
+        <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="8"></circle><path d="M2 10h16"></path><path d="M10 2a14 14 0 010 16"></path><path d="M10 2a14 14 0 000 16"></path></svg>
         <span class="social-cell-label">Web</span>
-        <span class="social-cell-value" data-editable>maderalabradalodge.com</span>
+        <span class="social-cell-value" data-editable="">maderalabradalodge.com</span>
       </div>
     </div>
   </div>
@@ -1383,7 +1383,7 @@
   <div class="page-footer">
     <span class="footer-name">MADERA LABRADA LODGE</span>
     <div class="footer-line"></div>
-    <span class="footer-phone">+51 975 464 923 &nbsp;&middot;&nbsp; +51 975 464 878</span>
+    <span class="footer-phone">+51 975 464 923 &nbsp;·&nbsp; +51 975 464 878</span>
   </div>
 </div>
 
@@ -1707,7 +1707,7 @@
      GUARDAR VERSION — sube el estado actual a GitHub Pages
   ================================================================ */
   var REPO = 'lodgemaderalabrada-stack/agencias_brochure';
-  var PHOTO_IDS = ['imgCover','imgP2banner','imgH1','imgH2','imgH3','imgH4','imgH5','imgH6','imgH7','imgH8','imgH9','imgM1','imgM2','imgM3','imgM4','imgM5','imgP6banner'];
+  var PHOTO_IDS = ["imgCover","imgP2banner","imgH1","imgH2","imgH3","imgH4","imgH5","imgH6","imgH7","imgH8","imgH9","imgM1","imgM2","imgM3","imgM4","imgM5","imgP6banner"];
 
   function buildSaveHTML() {
     var clone = document.documentElement.cloneNode(true);
@@ -1853,5 +1853,6 @@
     }
   }
 </script>
-</body>
-</html>
+
+
+<div class="glasp-extension-toaster glasp-extension-toaster--glasp-extension" data-glasp-print="hide" dir="ltr" style="text-align: start; display: block; width: 320px; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; top: 40px; right: 24px; z-index: 2147483647;"></div><div class="glasp-extension-highlighter" data-glasp-print="hide" dir="ltr" style="text-align: start; display: block; width: 0px; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; top: 0px; left: 0px; height: 0px; z-index: 2147483646; pointer-events: none;"></div></body><div class="glasp-extension" data-glasp-print="hide" dir="ltr" id="glasp-web-summary-button" style="text-align: start; display: block; width: unset; margin: unset; padding: unset; border: unset; border-radius: unset; outline: unset; background-color: unset; box-shadow: unset; position: fixed; bottom: 16px; right: 16px; z-index: 9999;"><div class="glasp-extension" style="font-family: inherit;"></div></div></html>
