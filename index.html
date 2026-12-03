@@ -289,7 +289,7 @@
     ================================================================ */
     /* mini-hero page 2 */
     .p2-hero {
-      flex-shrink: 0; height: 68mm; position: relative; overflow: hidden;
+      flex-shrink: 0; height: 82mm; position: relative; overflow: hidden;
     }
     .p2-hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
     .p2-hero-overlay {
@@ -345,13 +345,13 @@
     .rate-col-head:first-child { flex: 1; }
     .rate-col-head.pub { width: 72px; text-align: right; }
     .rate-col-head.net { width: 72px; text-align: right; }
-    .rate-row { display: flex; align-items: center; padding: 6px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); min-height: 42px; }
+    .rate-row { display: flex; align-items: center; padding: 6px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); min-height: 48px; }
     .rate-row:last-child { border-bottom: none; }
     .rate-row-type { flex: 1; font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream); line-height: 1.3; }
     .rate-row-type small { font-size: 7pt; color: var(--cream-dim); display: block; }
-    .rate-row-pub { width: 72px; text-align: right; font-family: 'Inter', sans-serif; font-size: 8pt; color: var(--text-dim); text-decoration: line-through; }
-    .rate-row-price { width: 72px; text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 20pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
-    .rate-row-price sup { font-size: 9pt; color: var(--gold); vertical-align: super; }
+    .rate-row-pub { width: 76px; text-align: right; font-family: 'Inter', sans-serif; font-size: 8pt; color: var(--text-dim); text-decoration: line-through; }
+    .rate-row-price { width: 76px; text-align: right; font-family: 'Cormorant Garamond', serif; font-size: 27pt; font-weight: 700; color: var(--gold-lt); line-height: 1; }
+    .rate-row-price sup { font-size: 10pt; color: var(--gold); vertical-align: super; }
 
     /* service tiles */
     .services-heading {
@@ -417,85 +417,110 @@
     body.edit-mode .mosaic-cell:hover .photo-overlay { opacity: 1; }
 
     /* ================================================================
-       PAGE 3 — RESERVA Y MEDIOS DE PAGO
+       PAGE 3 — INFORMACIÓN PARA RESERVAR
     ================================================================ */
-    .p3-header {
-      flex-shrink: 0; height: 52px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      border-bottom: 1px solid rgba(212,160,48,.18); background: rgba(0,0,0,.14);
-    }
-    .p3-header-label {
-      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .3em;
-      color: var(--bg); background: var(--gold);
-      display: inline-block; padding: 3px 12px; border-radius: 2px; margin-bottom: 5px;
-    }
-    .p3-header-title {
-      font-family: 'Cormorant Garamond', serif; font-size: 18pt;
-      font-style: italic; font-weight: 700; color: var(--cream); line-height: 1.1;
-    }
-
     .reserva-page-inner {
       flex: 1; display: flex; flex-direction: column;
-      padding: 16px 28px 12px; gap: 12px; overflow: hidden;
+      padding: 22px 40px 14px; gap: 10px; overflow: hidden;
     }
-    .reserva-intro {
-      font-family: 'Cormorant Garamond', serif; font-size: 12pt; font-weight: 600;
+    .reserva-page-header { flex-shrink: 0; }
+    .reserva-page-label {
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .32em;
+      color: var(--bg); background: var(--gold);
+      display: inline-block; padding: 3px 14px; border-radius: 2px;
+      margin-bottom: 8px; font-weight: 600;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .reserva-page-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 26pt;
+      font-weight: 700; font-style: italic; color: var(--white); line-height: 1.08;
+    }
+    .reserva-bloque { flex-shrink: 0; }
+    .reserva-bloque-titulo {
+      font-family: 'Inter', sans-serif; font-size: 9pt; font-weight: 700;
+      color: var(--gold); letter-spacing: .02em; margin-bottom: 7px;
+    }
+    .reserva-lista-grande { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+    .reserva-lista-grande li {
+      font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream);
+      padding-left: 18px; position: relative; line-height: 1.55;
+    }
+    .reserva-lista-grande li::before {
+      content: '◆'; position: absolute; left: 0; top: 5px;
+      color: var(--gold); font-size: 6pt;
+    }
+    .reserva-pago-aviso {
+      font-family: 'Cormorant Garamond', serif; font-size: 12.5pt; font-weight: 600;
       font-style: italic; color: var(--white); line-height: 1.35;
-      border-left: 3px solid var(--gold); padding-left: 14px; flex-shrink: 0;
+      border-left: 3px solid var(--gold); padding-left: 15px; flex-shrink: 0;
     }
-
-    /* payment cards — page 3 */
-    .payment-cards { display: flex; gap: 14px; flex-shrink: 0; min-height: 110px; }
-    .payment-card {
-      flex: 1; border: 1px solid rgba(212,160,48,0.3); border-radius: 8px;
+    /* tarjetas de pago */
+    .reserva-pago-cards { display: flex; gap: 12px; flex-shrink: 0; }
+    .pago-card {
+      flex: 1; border: 1px solid rgba(212,160,48,.3); border-radius: 8px;
       overflow: hidden; display: flex; flex-direction: column;
     }
-    .payment-card-icon {
-      font-family: 'Cinzel', serif; font-size: 8pt; letter-spacing: .2em;
-      color: var(--gold); font-weight: 600; margin-bottom: 0px; display: block;
-    }
-    .payment-card-header {
+    .pago-card-header {
       background: rgba(212,160,48,.12); border-bottom: 1px solid rgba(212,160,48,.22);
       padding: 9px 16px; font-family: 'Cinzel', serif; font-size: 8pt;
       font-weight: 700; letter-spacing: .15em; color: var(--gold);
       text-transform: uppercase; text-align: center;
     }
-    .payment-card-body { padding: 11px 16px; display: flex; flex-direction: column; gap: 5px; }
-    .payment-card-detail {
-      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream); line-height: 1.6;
+    .pago-card-body { padding: 11px 16px; display: flex; flex-direction: column; gap: 7px; }
+    .pago-detail { display: flex; flex-direction: column; gap: 1px; }
+    .pago-label {
+      font-family: 'Cinzel', serif; font-size: 6pt; letter-spacing: .18em;
+      color: var(--gold); text-transform: uppercase; font-weight: 600;
     }
-
-    /* char table — page 3 */
-    .char-table-wrap { flex-shrink: 0; }
-    .char-table { width: 100%; border-collapse: collapse; }
-    .char-table th {
-      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .15em;
-      color: var(--gold); font-weight: 600; padding: 10px 14px;
-      border-bottom: 1px solid rgba(212,160,48,0.3); text-align: left;
-      background: rgba(212,160,48,0.08);
+    .pago-value {
+      font-family: 'Inter', sans-serif; font-size: 9.5pt; color: var(--cream); font-weight: 500;
     }
-    .char-table td {
+    .pago-card-yape { flex: 0.65; }
+    .pago-yape-num {
+      font-family: 'Cormorant Garamond', serif; font-size: 24pt;
+      font-weight: 700; color: var(--gold-lt); line-height: 1; margin-bottom: 5px;
+    }
+    .pago-yape-titular {
+      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream-dim);
+    }
+    /* tabla características — page 3 */
+    .carac-table { width: 100%; border-collapse: collapse; border: 1px solid rgba(212,160,48,.3); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .carac-table thead tr { background: var(--gold); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .carac-table th {
+      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .22em;
+      color: var(--bg); font-weight: 700; text-transform: uppercase;
+      padding: 9px 16px; text-align: left;
+    }
+    .carac-table th:last-child { text-align: center; width: 50px; }
+    .carac-table td {
       font-family: 'Inter', sans-serif; font-size: 9pt; color: var(--cream);
-      padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 9px 16px; border-bottom: 1px solid rgba(212,160,48,.1); line-height: 1.4;
     }
-    .char-table tr:last-child td { border-bottom: none; }
-    .char-table td:first-child { font-weight: 600; color: var(--cream); }
-    .char-table td:last-child { text-align: center; color: var(--gold); font-size: 10pt; font-weight: 600; }
-    /* notas importantes — page 3 */
+    .carac-table tr:last-child td { border-bottom: none; }
+    .carac-table tr:nth-child(even) td { background: rgba(255,255,255,.025); }
+    .carac-td-tipo {
+      font-family: 'Cinzel', serif; font-size: 8.5pt; font-weight: 700;
+      color: var(--gold); letter-spacing: .06em; white-space: nowrap;
+    }
+    .carac-td-pax {
+      text-align: center; font-family: 'Cormorant Garamond', serif;
+      font-size: 18pt; font-weight: 700; color: var(--white); line-height: 1;
+    }
+    /* notas importantes — compactas */
     .notas-box {
-      flex: 1; border: 1px solid rgba(212,160,48,0.22); border-radius: 8px;
-      padding: 14px 20px; background: rgba(212,160,48,0.04); display: flex; flex-direction: column;
+      flex-shrink: 0; border: 1px solid rgba(212,160,48,0.22); border-radius: 8px;
+      padding: 10px 16px; background: rgba(212,160,48,0.04);
     }
     .notas-box-title {
-      font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .22em;
-      color: var(--gold); font-weight: 600; margin-bottom: 6px; flex-shrink: 0;
+      font-family: 'Cinzel', serif; font-size: 7pt; letter-spacing: .22em;
+      color: var(--gold); font-weight: 600; margin-bottom: 5px;
     }
-    .notas-items { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 4px; }
+    .notas-items { display: flex; flex-direction: column; gap: 3px; }
     .nota-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream-dim); line-height: 1.5;
+      display: flex; align-items: flex-start; gap: 8px;
+      font-family: 'Inter', sans-serif; font-size: 7.5pt; color: var(--cream-dim); line-height: 1.45;
     }
-    .nota-item::before { content: '·'; color: var(--gold); flex-shrink: 0; font-size: 14pt; line-height: 1; }
+    .nota-item::before { content: '·'; color: var(--gold); flex-shrink: 0; font-size: 13pt; line-height: 1; }
 
     /* ================================================================
        PAGE 4 — GALERÍA HABITACIONES
@@ -913,97 +938,114 @@
 </div>
 
 <!-- ================================================================
-     PAGE 3 — RESERVA Y MEDIOS DE PAGO
+     PAGE 3 — INFORMACIÓN PARA RESERVAR
 ================================================================ -->
 <div class="page" id="page3">
-  <div class="p3-header">
-    <span class="p3-header-label" data-editable>Informacion de Reserva</span>
-    <span class="p3-header-title" data-editable>Reserva y Medios de Pago</span>
-  </div>
-
   <div class="reserva-page-inner">
 
-    <!-- Intro -->
-    <div class="reserva-intro" data-editable>
+    <!-- Encabezado -->
+    <div class="reserva-page-header">
+      <span class="reserva-page-label" data-editable>Madera Labrada Lodge</span>
+      <div class="reserva-page-title" data-editable>Información<br>para Reservar</div>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Datos para reservar -->
+    <div class="reserva-bloque">
+      <div class="reserva-bloque-titulo" data-editable>Los pedidos de reserva deben incluir la siguiente información:</div>
+      <ul class="reserva-lista-grande">
+        <li data-editable>Nombre completo del huésped</li>
+        <li data-editable>DNI, Carné de Extranjería o Pasaporte</li>
+        <li data-editable>Celular de contacto</li>
+        <li data-editable>Tipo de habitación</li>
+        <li data-editable>Fechas de entrada y salida</li>
+      </ul>
+    </div>
+
+    <div class="gold-rule"></div>
+
+    <!-- Texto de pago destacado -->
+    <div class="reserva-pago-aviso" data-editable>
       Toda reserva se hace efectiva al depositarse el 50% del monto cotizado a los siguientes medios de pago:
     </div>
 
-    <!-- Tarjetas de medios de pago -->
-    <div class="payment-cards">
-      <!-- BCP -->
-      <div class="payment-card">
-        <div class="payment-card-header" data-editable>BCP &nbsp;&middot;&nbsp; Transferencia Bancaria</div>
-        <div class="payment-card-body">
-          <div class="payment-card-detail" data-editable>Cta. Corriente: 550-03875919-0-03<br>CCI: 00255010387591900325<br>A nombre de: Madera Labrada S.A.C.</div>
+    <!-- Tarjetas de pago -->
+    <div class="reserva-pago-cards">
+      <div class="pago-card">
+        <div class="pago-card-header" data-editable>Banco de Crédito del Perú (BCP)</div>
+        <div class="pago-card-body">
+          <div class="pago-detail"><span class="pago-label">N° de Cuenta</span><span class="pago-value" data-editable>550-03875919-0-03</span></div>
+          <div class="pago-detail"><span class="pago-label">CCI</span><span class="pago-value" data-editable>00255010387591900325</span></div>
+          <div class="pago-detail"><span class="pago-label">A nombre de</span><span class="pago-value" data-editable>Madera Labrada SAC</span></div>
         </div>
       </div>
-      <!-- Yape -->
-      <div class="payment-card">
-        <div class="payment-card-header" data-editable>Yape</div>
-        <div class="payment-card-body">
-          <div class="payment-card-detail" data-editable>975 464 878<br>A nombre de: Madera Labrada S.A.C.<br>Enviar voucher al WhatsApp +51 975 464 923</div>
+      <div class="pago-card pago-card-yape">
+        <div class="pago-card-header" data-editable>Yape</div>
+        <div class="pago-card-body" style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;">
+          <div class="pago-yape-num" data-editable>975 464 878</div>
+          <div class="pago-yape-titular" data-editable>Madera Labrada S.A.C.</div>
         </div>
       </div>
     </div>
 
     <div class="gold-rule"></div>
 
-    <!-- Tabla de caracteristicas de habitaciones -->
-    <div class="char-table-wrap">
-      <table class="char-table">
-        <thead>
-          <tr>
-            <th data-editable>Tipo</th>
-            <th data-editable>Características</th>
-            <th style="text-align:center;" data-editable>PAX</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-editable>Simple</td>
-            <td data-editable>1 cama de 2 plazas</td>
-            <td style="text-align:center;" data-editable>1</td>
-          </tr>
-          <tr>
-            <td data-editable>Doble</td>
-            <td data-editable>1 cama de 2 plazas + 1 cama de 1½ plaza</td>
-            <td style="text-align:center;" data-editable>2</td>
-          </tr>
-          <tr>
-            <td data-editable>Matrimonial</td>
-            <td data-editable>1 cama de 2 plazas</td>
-            <td style="text-align:center;" data-editable>2</td>
-          </tr>
-          <tr>
-            <td data-editable>Triple</td>
-            <td data-editable>1 cama de 2 plazas + 2 camas de 1½ plaza</td>
-            <td style="text-align:center;" data-editable>3</td>
-          </tr>
-          <tr>
-            <td data-editable>Cuádruple</td>
-            <td data-editable>1 cama de 2 plazas + 3 camas de 1½ plaza</td>
-            <td style="text-align:center;" data-editable>4</td>
-          </tr>
-          <tr>
-            <td data-editable>Quíntuple</td>
-            <td data-editable>1 cama de 2 plazas + 4 camas de 1½ plaza</td>
-            <td style="text-align:center;" data-editable>5</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <!-- Características de habitaciones -->
+    <div class="reserva-bloque-titulo" data-editable>Características de las Habitaciones</div>
+    <table class="carac-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Características</th>
+          <th>Pax</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Simple</td>
+          <td data-editable>1 cama de 2 plazas</td>
+          <td class="carac-td-pax" data-editable>1</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Doble</td>
+          <td data-editable>1 cama de 2 plazas + 1 cama de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>2</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Matrimonial</td>
+          <td data-editable>1 cama de 2 plazas</td>
+          <td class="carac-td-pax" data-editable>2</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Triple</td>
+          <td data-editable>1 cama de 2 plazas + 2 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>3</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Cuádruple</td>
+          <td data-editable>1 cama de 2 plazas + 3 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>4</td>
+        </tr>
+        <tr>
+          <td class="carac-td-tipo" data-editable>Quíntuple</td>
+          <td data-editable>1 cama de 2 plazas + 4 camas de 1½ plaza</td>
+          <td class="carac-td-pax" data-editable>5</td>
+        </tr>
+      </tbody>
+    </table>
 
     <div class="gold-rule"></div>
 
-    <!-- Notas importantes -->
+    <!-- Notas importantes — compactas -->
     <div class="notas-box">
       <div class="notas-box-title">Notas Importantes</div>
       <div class="notas-items">
-        <div class="nota-item" data-editable>Tarjetas de crédito/débito: cargo adicional del 5% sobre el total. No se aceptan tarjetas del Banco de la Nación.</div>
-        <div class="nota-item" data-editable>El saldo restante se cancela al momento del check-in. No se realizan devoluciones por salida anticipada.</div>
-        <div class="nota-item" data-editable>Enviar comprobante de pago al WhatsApp +51 975 464 923 para confirmar la reserva. Sin confirmación, la reserva no queda validada.</div>
-        <div class="nota-item" data-editable>Cambios de fecha sujetos a disponibilidad y deben coordinarse con al menos 48 horas de anticipación.</div>
-        <div class="nota-item" data-editable>La comisión del 20% ya está descontada en las tarifas netas presentadas a la agencia. No aplicar descuento adicional.</div>
+        <div class="nota-item" data-editable>Tarjetas de crédito/débito: cargo adicional del 5%. No se aceptan tarjetas del Banco de la Nación.</div>
+        <div class="nota-item" data-editable>El saldo restante se cancela al check-in. No se realizan devoluciones por salida anticipada.</div>
+        <div class="nota-item" data-editable>Enviar comprobante al WhatsApp +51 975 464 923. Sin confirmación, la reserva no queda validada.</div>
+        <div class="nota-item" data-editable>Cambios de fecha sujetos a disponibilidad con al menos 48 horas de anticipación.</div>
+        <div class="nota-item" data-editable>La comisión del 20% ya está descontada en las tarifas netas. No aplicar descuento adicional.</div>
       </div>
     </div>
 
