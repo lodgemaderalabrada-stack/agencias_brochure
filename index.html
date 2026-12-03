@@ -289,7 +289,7 @@
     ================================================================ */
     .p2-content {
       flex: 1; display: flex; flex-direction: column;
-      justify-content: space-between; padding: 14px 24px 12px; overflow: hidden;
+      justify-content: flex-start; gap: 10px; padding: 14px 24px 12px; overflow: hidden;
     }
 
     /* commission banner */
@@ -310,15 +310,15 @@
     .commission-banner-text strong { color: var(--gold-lt); font-weight: 700; }
 
     /* rate tables — para agencias */
-    .rate-tables { display: flex; gap: 10px; flex-shrink: 0; }
-    .rate-table { flex: 1; border: 1px solid rgba(212,160,48,0.28); border-radius: 8px; overflow: hidden; }
+    .rate-tables { display: flex; gap: 10px; flex: 1; min-height: 0; }
+    .rate-table { flex: 1; border: 1px solid rgba(212,160,48,0.28); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
     .rate-table-header {
       background: rgba(212,160,48,0.12); border-bottom: 1px solid rgba(212,160,48,0.22);
       padding: 11px 16px; display: flex; align-items: center; gap: 10px;
     }
     .rate-table-header-title { font-family: 'Cinzel', serif; font-size: 8.5pt; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; font-weight: 600; }
     .rate-table-subnote { font-family: 'Inter', sans-serif; font-size: 7pt; color: var(--cream-dim); margin-top: 2px; }
-    .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .rate-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); flex: 1; }
     .rate-row:last-child { border-bottom: none; }
     .rate-row-type { font-family: 'Inter', sans-serif; font-size: 9.5pt; color: var(--cream); }
     .rate-row-type small { font-size: 7.5pt; color: var(--cream-dim); }
@@ -417,7 +417,7 @@
     }
 
     /* payment cards — page 3 */
-    .payment-cards { display: flex; gap: 14px; flex-shrink: 0; }
+    .payment-cards { display: flex; gap: 14px; flex-shrink: 0; min-height: 110px; }
     .payment-card {
       flex: 1; border: 1px solid rgba(212,160,48,0.3); border-radius: 8px;
       overflow: hidden; display: flex; flex-direction: column;
@@ -438,8 +438,8 @@
     }
 
     /* char table — page 3 */
-    .char-table-wrap { flex-shrink: 0; }
-    .char-table { width: 100%; border-collapse: collapse; }
+    .char-table-wrap { flex: 1; display: flex; flex-direction: column; }
+    .char-table { width: 100%; border-collapse: collapse; flex: 1; }
     .char-table th {
       font-family: 'Cinzel', serif; font-size: 7.5pt; letter-spacing: .15em;
       color: var(--gold); font-weight: 600; padding: 8px 12px;
@@ -448,7 +448,7 @@
     }
     .char-table td {
       font-family: 'Inter', sans-serif; font-size: 8.5pt; color: var(--cream);
-      padding: 7px 12px; border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .char-table tr:last-child td { border-bottom: none; }
     .char-table td:not(:first-child) { text-align: center; color: var(--gold); }
@@ -644,7 +644,7 @@
 ================================================================ -->
 <div class="page page-cover" id="page1">
   <div class="cover-bg photo-wrap" id="wrapCover">
-    <img id="imgCover" src="./madera labrada.jpg" alt="Vista aerea Lodge Madera Labrada">
+    <img id="imgCover" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/madera_labrada.jpg" alt="Vista aerea Lodge Madera Labrada">
     <div class="photo-overlay">
       <button class="photo-overlay-btn" onclick="triggerPhoto('imgCover')">Cambiar foto</button>
       <button class="photo-adj-btn" onclick="activatePhotoAdj('imgCover','Portada')">Ajustar encuadre</button>
@@ -927,7 +927,7 @@
   <div class="hab-grid" id="habGrid">
 
     <div class="hab-cell" id="wrapH1">
-      <img id="imgH1" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Habitacion Matrimonial">
+      <img id="imgH1" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/matrimonial.webp" alt="Habitacion Matrimonial">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH1')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH1','H1')">Ajustar</button>
@@ -937,7 +937,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH2">
-      <img id="imgH2" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial2.webp" alt="Habitacion Matrimonial 2">
+      <img id="imgH2" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/matrimonial2.webp" alt="Habitacion Matrimonial 2">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH2')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH2','H2')">Ajustar</button>
@@ -947,7 +947,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH3">
-      <img id="imgH3" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble.webp" alt="Habitacion Doble">
+      <img id="imgH3" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/doble.webp" alt="Habitacion Doble">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH3')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH3','H3')">Ajustar</button>
@@ -957,7 +957,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH4">
-      <img id="imgH4" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble2.webp" alt="Habitacion Doble 2">
+      <img id="imgH4" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/doble2.webp" alt="Habitacion Doble 2">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH4')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH4','H4')">Ajustar</button>
@@ -967,7 +967,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH5">
-      <img id="imgH5" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble3.webp" alt="Habitacion Doble 3">
+      <img id="imgH5" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/doble3.webp" alt="Habitacion Doble 3">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH5')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH5','H5')">Ajustar</button>
@@ -977,7 +977,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH6">
-      <img id="imgH6" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/dobleconaire.webp" alt="Habitacion Doble con Aire">
+      <img id="imgH6" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/dobleconaire.webp" alt="Habitacion Doble con Aire">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH6')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH6','H6')">Ajustar</button>
@@ -987,7 +987,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH7">
-      <img id="imgH7" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/triple.webp" alt="Habitacion Triple">
+      <img id="imgH7" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/triple.webp" alt="Habitacion Triple">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH7')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH7','H7')">Ajustar</button>
@@ -997,7 +997,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH8">
-      <img id="imgH8" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/quintuple.webp" alt="Habitacion Quintuple">
+      <img id="imgH8" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/quintuple.webp" alt="Habitacion Quintuple">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH8')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH8','H8')">Ajustar</button>
@@ -1007,7 +1007,7 @@
     </div>
 
     <div class="hab-cell" id="wrapH9">
-      <img id="imgH9" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/quintuple2.webp" alt="Habitacion Quintuple 2">
+      <img id="imgH9" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/quintuple2.webp" alt="Habitacion Quintuple 2">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgH9')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgH9','H9')">Ajustar</button>
@@ -1031,7 +1031,7 @@
   <div class="photo-mosaic">
     <div class="mosaic-row r1" style="display:flex;">
       <div class="mosaic-cell" style="flex:1;" id="wrapM1">
-        <img id="imgM1" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Habitacion">
+        <img id="imgM1" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/matrimonial.webp" alt="Habitacion">
         <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Habitaciones de madera nativa</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM1')">Cambiar foto</button>
@@ -1040,7 +1040,7 @@
         <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
       </div>
       <div class="mosaic-cell" style="flex:1;" id="wrapM2">
-        <img id="imgM2" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/doble.webp" alt="Habitacion">
+        <img id="imgM2" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/doble.webp" alt="Habitacion">
         <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Bano privado &nbsp;&middot;&nbsp; Balcon con hamaca</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM2')">Cambiar foto</button>
@@ -1052,7 +1052,7 @@
     <div class="mosaic-gap"></div>
     <div class="mosaic-row r2" style="display:flex;">
       <div class="mosaic-cell" style="flex:1;" id="wrapM3">
-        <img id="imgM3" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/restaurante_01.jpeg" alt="Restaurante">
+        <img id="imgM3" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/restaurante_01.jpeg" alt="Restaurante">
         <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Restaurante y Bar &nbsp;&middot;&nbsp; Cocina amazonica</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM3')">Cambiar foto</button>
@@ -1064,7 +1064,7 @@
     <div class="mosaic-gap"></div>
     <div class="mosaic-row r3" style="display:flex;">
       <div class="mosaic-cell" style="flex:1.6;" id="wrapM4">
-        <img id="imgM4" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/piscina_01.jpg" alt="Piscina">
+        <img id="imgM4" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/piscina_01.jpg" alt="Piscina">
         <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Piscina principal &nbsp;&middot;&nbsp; Vegetacion tropical</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM4')">Cambiar foto</button>
@@ -1073,7 +1073,7 @@
         <button class="remove-photo-btn" onclick="removeMosaicCell(this)">&#10005;</button>
       </div>
       <div class="mosaic-cell" style="flex:1;" id="wrapM5">
-        <img id="imgM5" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/piscina_02.jpeg" alt="Piscina">
+        <img id="imgM5" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/piscina_02.jpeg" alt="Piscina">
         <div class="mosaic-caption-overlay"><span class="mosaic-caption" data-editable>Area recreativa familiar</span></div>
         <div class="photo-overlay">
           <button class="photo-overlay-btn" onclick="triggerPhoto('imgM5')">Cambiar foto</button>
@@ -1098,7 +1098,7 @@
 
   <div class="p5-banner">
     <div class="photo-wrap" id="wrapP6banner" style="width:100%;height:100%;">
-      <img id="imgP6banner" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/piscina_01.jpg" alt="Lodge">
+      <img id="imgP6banner" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/piscina_01.jpg" alt="Lodge">
       <div class="photo-overlay">
         <button class="photo-overlay-btn" onclick="triggerPhoto('imgP6banner')">Cambiar foto</button>
         <button class="photo-adj-btn" onclick="activatePhotoAdj('imgP6banner','Banner TC')">Ajustar encuadre</button>
@@ -1489,7 +1489,7 @@
     cell.className = 'hab-cell';
     cell.id = 'wrap_' + id;
     cell.innerHTML =
-      '<img id="' + id + '" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Habitacion">' +
+      '<img id="' + id + '" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/matrimonial.webp" alt="Habitacion">' +
       '<div class="photo-overlay">' +
         '<button class="photo-overlay-btn" onclick="triggerPhoto(\'' + id + '\')">Cambiar foto</button>' +
         '<button class="photo-adj-btn" onclick="activatePhotoAdj(\'' + id + '\',\'Nueva foto\')">Ajustar</button>' +
@@ -1522,7 +1522,7 @@
     cell.style.flex = '1';
     cell.id = 'wrap_' + id;
     cell.innerHTML =
-      '<img id="' + id + '" src="https://lodgemaderalabrada-stack.github.io/agencias_brochure/habitaciones/matrimonial.webp" alt="Nueva foto">' +
+      '<img id="' + id + '" src="https://lodgemaderalabrada-stack.github.io/huespedes_brochure/habitaciones/matrimonial.webp" alt="Nueva foto">' +
       '<div class="photo-overlay">' +
         '<button class="photo-overlay-btn" onclick="triggerPhoto(\'' + id + '\')">Cambiar foto</button>' +
         '<button class="photo-adj-btn" onclick="activatePhotoAdj(\'' + id + '\',\'Nueva foto\')">Ajustar</button>' +
